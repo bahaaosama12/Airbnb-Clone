@@ -3,5 +3,5 @@ import { defaultEnv } from "./default.env.js";
 
 export const developmentEnv = (): EnvironmentInterface => ({
     ...defaultEnv(),
-    PORT:4000
+    // PORT:4000
 });

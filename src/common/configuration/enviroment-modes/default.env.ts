@@ -1,5 +1,9 @@
-import { EnvironmentInterface } from "../enviroment.interface.js";
+import { EnvironmentInterface } from '../enviroment.interface.js';
 
 export const defaultEnv = (): EnvironmentInterface => ({
-    PORT: Number(process.env.PORT),
+  PORT: Number(process.env.PORT) || 3000,
+  fullbackLanguage: process.env.FULLBACK_LANGUAGE as string,
+  mongodbUri: process.env.MONGO_URI as string,
+  jwtSecret: process.env.JWT_SECRET as string,
+  accessTokenExpireIn:process.env.ACCESS_TOKEN_EXPIRE_IN as string
 });

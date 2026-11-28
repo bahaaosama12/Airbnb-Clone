@@ -7,6 +7,7 @@ import { AuthModule } from './auth/auth.module.js';
 
 @Module({
   imports: [CoreModule, UsersModule, AuthModule,],
-  providers: [{provide: APP_FILTER, useClass: CustomExceptionFilter}],
+  providers: [{provide: APP_FILTER,
+    useClass: CustomExceptionFilter}],
 })
 export class AppModule {}

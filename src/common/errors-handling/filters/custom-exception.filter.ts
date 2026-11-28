@@ -28,6 +28,7 @@ if (exception instanceof I18nValidationException) {
   });
 }
 //unknown exception
+      console.error(exception);
 response.status(500).json({
     error: [{
         message: 'Internal server error',

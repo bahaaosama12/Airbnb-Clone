@@ -11,7 +11,9 @@ import { EnvironmentInterface } from '../common/configuration/enviroment.interfa
     JwtModule.registerAsync({
       useFactory: (configService: ConfigService<EnvironmentInterface>) => ({
         secret: configService.getOrThrow('jwtSecret'),
-        signOptions: configService.getOrThrow('accessTokenExpireIn'),
+        signOptions: {
+          expiresIn: configService.getOrThrow('accessTokenExpireIn'),
+        },
       }),
       inject: [ConfigService],
     }),

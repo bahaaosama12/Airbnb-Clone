@@ -3,18 +3,29 @@ import { AuthService,  } from '../auth/auth.service.js';
 import {RegisterDto} from './dtos/register.dto.js'
 import { LoginDto } from './dtos/login.dto.js';
 import { RefreshTokenDto } from './dtos/refresh.dto.js';
+import {  ApiTags } from '@nestjs/swagger';
+import { SignupSwagger } from './swagger/register.swagger.js';
+import { API_TAGS } from '../common/swagger/constant.js';
+import { LoginSwagger } from './swagger/login.swagger.js';
+import { RefreshTokenSwagger } from './swagger/refresh-token.swagger.js';
 
+@ApiTags(API_TAGS.AUTH)
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
+
+  @SignupSwagger()
   @Post('register')
   register(@Body() body: RegisterDto) {
     return this.authService.register(body);
   }
+  @LoginSwagger()
   @Post('login')
   login(@Body() body: LoginDto) {
     return this.authService.login(body);
   }
+
+  @RefreshTokenSwagger()
   @Post('refresh-token')
   refreshToken(@Body() body: RefreshTokenDto) {
     return this.authService.refreshToken(body);

@@ -3,8 +3,8 @@ import { AppModule } from './app.module.js';
 import { EnvironmentInterface } from './common/configuration/enviroment.interface.js';
 import { ConfigService } from '@nestjs/config';
 import { Logger } from '@nestjs/common';
-import {  I18nValidationPipe } from 'nestjs-i18n';
-
+import { I18nValidationPipe } from 'nestjs-i18n';
+import { SwaggerConfig } from './common/swagger/swagger-config.js';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
@@ -15,6 +15,9 @@ async function bootstrap() {
       forbidNonWhitelisted: true,
     }),
   );
+
+  SwaggerConfig.setup(app);
+
 
   const configService = app.get(ConfigService<EnvironmentInterface>);
   const PORT = configService.getOrThrow<number>('PORT');

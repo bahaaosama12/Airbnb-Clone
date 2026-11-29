@@ -6,7 +6,6 @@ import { AcceptLanguageResolver, HeaderResolver, I18nModule, QueryResolver } fro
 import path from 'node:path';
 import { EnvironmentInterface } from './common/configuration/enviroment.interface.js';
 import { ConfigService } from '@nestjs/config';
-import * as mongoose from 'mongoose';
 import { MongooseModule } from '@nestjs/mongoose';
 
 @Module({

@@ -7,6 +7,9 @@ import path from 'node:path';
 import { EnvironmentInterface } from './common/configuration/enviroment.interface.js';
 import { ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
+import { CustomExceptionFilter } from './common/errors-handling/filters/custom-exception.filter.js';
+import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
+import { LoggerInterceptor } from './common/interceptors/index.js';
 
 @Module({
   imports: [
@@ -39,7 +42,10 @@ import { MongooseModule } from '@nestjs/mongoose';
       }),
       inject: [ConfigService],
     }),
-
+  ],
+  providers: [
+    { provide: APP_FILTER, useClass: CustomExceptionFilter },
+    { provide: APP_INTERCEPTOR, useClass: LoggerInterceptor },
   ],
 })
 export class CoreModule {}

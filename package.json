@@ -41,7 +41,8 @@
     "mongoose": "^9.12.2",
     "nestjs-i18n": "^10.8.5",
     "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.1"
+    "rxjs": "^7.8.1",
+    "uuid": "^14.0.3"
   },
   "devDependencies": {
     "@nestjs/cli": "^12.0.0",

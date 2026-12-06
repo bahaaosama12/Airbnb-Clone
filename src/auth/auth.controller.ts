@@ -1,5 +1,5 @@
-import { Controller ,Post,Body} from '@nestjs/common';
-import { AuthService,  } from '../auth/auth.service.js';
+import { Controller, Post, Body, Logger } from '@nestjs/common';
+import { AuthService,  } from './auth.service.js';
 import {RegisterDto} from './dtos/register.dto.js'
 import { LoginDto } from './dtos/login.dto.js';
 import { RefreshTokenDto } from './dtos/refresh.dto.js';
@@ -12,6 +12,7 @@ import { RefreshTokenSwagger } from './swagger/refresh-token.swagger.js';
 @ApiTags(API_TAGS.AUTH)
 @Controller('auth')
 export class AuthController {
+  private readonly logger = new Logger(AuthController.name);
   constructor(private readonly authService: AuthService) {}
 
   @SignupSwagger()

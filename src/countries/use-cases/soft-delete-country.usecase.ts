@@ -1,25 +1,20 @@
 import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Country } from '../schema/country.schema.js';
-import { Model } from 'mongoose';
 import { NotFoundException } from '../../common/errors-handling/custom-exception/not-found.exception.js';
+import { CountryRepository } from '../repository/country.repository.js';
 
 @Injectable()
 export class SoftDeleteCountryUsecase {
-  constructor(
-    @InjectModel(Country.name) private readonly countryModel: Model<Country>,
-  ) {}
+  constructor(private readonly countryRepository: CountryRepository) {}
 
   async execute(id: string): Promise<void> {
-const existingCountry = await this.countryModel.findOne({
+    const existingCountry = await this.countryRepository.findOne({
       _id: id,
-      isDeleted: { $ne: true }
+      isDeleted: { $ne: true },
     });
-    if (!existingCountry)
-      throw new NotFoundException('Country not found');
-    await this.countryModel.findByIdAndUpdate(id,
-      { isDeleted: true,
-        deletedAt: new Date()
-      });
+    if (!existingCountry) throw new NotFoundException('Country not found');
+    await this.countryRepository.findByIdAndUpdate(id, {
+      isDeleted: true,
+      deletedAt: new Date(),
+    });
   }
 }

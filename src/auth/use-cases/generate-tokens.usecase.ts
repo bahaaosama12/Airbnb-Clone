@@ -3,15 +3,12 @@ import { JwtService } from '@nestjs/jwt';
 import bcrypt from 'bcryptjs';
 import { ConfigService } from '@nestjs/config';
 import { EnvironmentInterface } from '../../common/configuration/enviroment.interface.js';
-import { InjectModel } from '@nestjs/mongoose';
-import { RefreshToken } from '../schemas/refresh-token.schema.js';
-import { Model } from 'mongoose';
+import { RefreshTokenRepository } from './../repository/refresh-token.repository.js';
 
 @Injectable()
 export class GenerateTokensUseCase {
   constructor(
-    @InjectModel(RefreshToken.name)
-    private refreshTokenModel: Model<RefreshToken>,
+    private readonly refreshTokenRepository: RefreshTokenRepository,
     private readonly jwtService: JwtService,
     private readonly configService: ConfigService<EnvironmentInterface>,
   ) {}
@@ -25,7 +22,7 @@ export class GenerateTokensUseCase {
 
     const hashedRefreshToken = await bcrypt.hash(refreshToken, 10);
 
-    await this.refreshTokenModel.findOneAndUpdate(
+    await this.refreshTokenRepository.findOneAndUpdate(
       { userid: userId },
       { refreshToken: hashedRefreshToken },
       { returnDocument: 'after', upsert: true },

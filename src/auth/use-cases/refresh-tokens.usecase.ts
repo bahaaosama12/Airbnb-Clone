@@ -1,21 +1,18 @@
 import { Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import bcrypt from 'bcryptjs';
-import { InjectModel } from '@nestjs/mongoose';
-import { RefreshToken } from '../schemas/refresh-token.schema.js';
-import { Model } from 'mongoose';
 import { RefreshTokenDto } from '../dtos/refresh.dto.js';
 import { ForbiddenException } from '../../common/errors-handling/custom-exception/forbidden.exception.js';
 import { BadRequestException } from '../../common/errors-handling/custom-exception/bad-request.exception.js';
 import { GenerateTokensUseCase } from './generate-tokens.usecase.js';
 import { AuthResponseDto } from '../dtos/auth-response.dto.js';
 import { plainToInstance } from 'class-transformer';
+import { RefreshTokenRepository } from '../repository/refresh-token.repository.js';
 
 @Injectable()
 export class RefreshTokensUseCase {
   constructor(
-    @InjectModel(RefreshToken.name)
-    private refreshTokenModel: Model<RefreshToken>,
+    private refreshTokenRepository: RefreshTokenRepository,
     private readonly jwtService: JwtService,
     private readonly generateTokensUseCase: GenerateTokensUseCase,
   ) {}
@@ -33,7 +30,7 @@ export class RefreshTokensUseCase {
       throw new BadRequestException('INVALID REFRESH TOKEN');
     }
 
-    const refreshTokenDoc = await this.refreshTokenModel.findOne({
+    const refreshTokenDoc = await this.refreshTokenRepository.findOne({
       userid: decodedToken.userId,
     });
     if (!refreshTokenDoc) throw new ForbiddenException('INVALID REFRESH TOKEN');

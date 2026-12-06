@@ -8,9 +8,15 @@ import { FindCountryByIdUsecase } from './use-cases/find-country-by-id.usecase.j
 import { FindAllCountriesUsecase } from './use-cases/find-all-countries.usecase.js';
 import { SoftDeleteCountryUsecase } from './use-cases/soft-delete-country.usecase.js';
 import { UpdateCountryUsecase } from './use-cases/update-country.usecase.js';
+import { ModelNames } from '../common/data-access/index.js';
+import { CountryRepository } from './repository/country.repository.js';
+
 @Module({
   imports: [
     MongooseModule.forFeature([{ name: Country.name, schema: CountrySchema }]),
+    MongooseModule.forFeature([
+      { name: ModelNames.COUNTRIES, schema: CountrySchema },
+    ]),
   ],
   controllers: [CountriesController],
   providers: [
@@ -20,6 +26,7 @@ import { UpdateCountryUsecase } from './use-cases/update-country.usecase.js';
     FindAllCountriesUsecase,
     SoftDeleteCountryUsecase,
     UpdateCountryUsecase,
+    CountryRepository,
   ],
 })
 export class CountriesModule {}

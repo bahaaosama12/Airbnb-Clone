@@ -28,5 +28,8 @@ import { CountryRepository } from './repository/country.repository.js';
     UpdateCountryUsecase,
     CountryRepository,
   ],
+  exports : [
+    CountriesService
+  ]
 })
 export class CountriesModule {}

@@ -27,18 +27,8 @@ export class FindAllCountriesUsecase {
       page: query?.page,
       limit: query?.limit,
       ignoreLimit: query?.ignoreLimit,
+      lean: true,
     });
-
-    const countries = plainToInstance(
-      CountryResponseDto,
-      result.data.map((doc) => doc.toObject()),
-    );
-
-    return new PaginatedResult(
-      countries,
-      result.totalCount,
-      result.page,
-      result.limit,
-    );
+    return plainToInstance(PaginatedResult<CountryResponseDto>,result);
   }
 }

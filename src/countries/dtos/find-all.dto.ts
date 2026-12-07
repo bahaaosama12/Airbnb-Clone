@@ -1,6 +1,7 @@
 import { IsOptional, IsString } from 'class-validator';
+import { PaginationDto } from '../../common/data-access/dto/pagination.dto.js';
 
-export class FindAllDto  {
+export class FindAllDto extends PaginationDto {
   @IsOptional()
   @IsString()
   name: string;
@@ -9,13 +10,5 @@ export class FindAllDto  {
   @IsString()
   countryCode: string;
 
-  @IsOptional()
-  page?: number;
 
-  @IsOptional()
-  limit?: number;
-
-
-  @IsOptional()
-  ignoreLimit?: boolean;
 }

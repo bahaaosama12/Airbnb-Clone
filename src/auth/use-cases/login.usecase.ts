@@ -2,7 +2,7 @@ import { Logger, Injectable } from '@nestjs/common';
 import { UsersService } from '../../users/users.service.js';
 import { GenerateTokensUseCase } from './generate-tokens.usecase.js';
 import bcrypt from 'bcryptjs';
-import { BadRequestException } from '../../common/errors-handling/custom-exception/bad-request.exception.js';
+import { BadRequestException } from '../../common/errors-handling/custom-exceptions/bad-request.exception.js';
 import { LoginDto } from '../dtos/login.dto.js';
 import { I18nService } from 'nestjs-i18n';
 import { AuthResponseDto } from '../dtos/auth-response.dto.js';

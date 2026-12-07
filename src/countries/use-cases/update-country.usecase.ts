@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { CountryResponseDto } from '../dtos/country-response.dto.js';
-import { BadRequestException } from '../../common/errors-handling/custom-exception/bad-request.exception.js';
+import { BadRequestException } from '../../common/errors-handling/custom-exceptions/bad-request.exception.js';
 import { plainToInstance } from 'class-transformer';
 import { UpdateCountryDto } from '../dtos/update-country.dto.js';
 import { CountryRepository } from '../repository/country.repository.js';

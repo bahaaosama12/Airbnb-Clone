@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { CreateUserDto } from '../dto/create-user.dto.js';
-import { BadRequestException } from '../../common/errors-handling/custom-exception/bad-request.exception.js';
+import { BadRequestException } from '../../common/errors-handling/custom-exceptions/bad-request.exception.js';
 import * as bcrypt from 'bcryptjs';
 import { UserResponseDto } from '../dto/user-response.dto.js';
 import { plainToInstance } from 'class-transformer';

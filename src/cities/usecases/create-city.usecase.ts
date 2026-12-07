@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { BadRequestException } from '../../common/errors-handling/custom-exception/bad-request.exception.js';
+import { BadRequestException } from '../../common/errors-handling/custom-exceptions/bad-request.exception.js';
 import { plainToInstance } from 'class-transformer';
 import { CityRepository } from '../repository/city.repository.js';
 import { CreateCityDto } from '../dtos/create-city.dto.js';

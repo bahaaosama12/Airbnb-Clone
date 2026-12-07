@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { NotFoundException } from '../../common/errors-handling/custom-exception/not-found.exception.js';
+import { NotFoundException } from '../../common/errors-handling/custom-exceptions/not-found.exception.js';
 import { plainToInstance } from 'class-transformer';
 import { CityRepository } from '../repository/city.repository.js';
 import { CityResponseDto } from '../dtos/city-response.dto.js';

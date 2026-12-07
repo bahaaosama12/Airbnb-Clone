@@ -1,5 +1,5 @@
 import { ArgumentsHost, Catch, ExceptionFilter } from "@nestjs/common";
-import { BaseCustomException } from "../custom-exception/base-custome-exception.js";
+import { BaseCustomException } from "../custom-exceptions/base-custome-exception.js";
 import{Response} from "express";
 import { I18nValidationException } from 'nestjs-i18n';
 import { formatInputValidationErrors } from '../input-validation/format-input-validation-errors.js';

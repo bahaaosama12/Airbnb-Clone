@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { CountryResponseDto } from '../dtos/country-response.dto.js';
-import { NotFoundException } from '../../common/errors-handling/custom-exception/not-found.exception.js';
+import { NotFoundException } from '../../common/errors-handling/custom-exceptions/not-found.exception.js';
 import { plainToInstance } from 'class-transformer';
 import { CountryRepository } from '../repository/country.repository.js';
 

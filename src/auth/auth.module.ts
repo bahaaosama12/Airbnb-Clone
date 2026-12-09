@@ -8,11 +8,14 @@ import { EnvironmentInterface } from '../common/configuration/enviroment.interfa
 import { MongooseModule } from '@nestjs/mongoose';
 import { RefreshTokenSchema } from './schemas/refresh-token.schema.js';
 import { RegisterUseCase } from './use-cases/register.usecase.js';
-import { GenerateTokensUseCase } from './use-cases/generate-tokens.usecase.js';
+import { generateTokensUsecase } from './use-cases/generate-tokens.usecase.js';
 import { LoginUseCase } from './use-cases/login.usecase.js';
 import { RefreshTokensUseCase } from './use-cases/refresh-tokens.usecase.js';
 import { ModelNames } from '../common/data-access/index.js';
 import { RefreshTokenRepository } from './repository/refresh-token.repository.js';
+import { LoginAsUserUsecase } from './use-cases/login-as-user.usecase.js';
+import { SystemAdminsModule } from '../system-admins/system-admins.module.js';
+import { LoginAsSystemAdminUsecase } from './use-cases/login-as-system-admin.usecase.js';
 
 @Module({
   imports: [
@@ -20,6 +23,7 @@ import { RefreshTokenRepository } from './repository/refresh-token.repository.js
       { name: ModelNames.REFRESH_TOKENS, schema: RefreshTokenSchema },
     ]),
     UsersModule,
+    SystemAdminsModule,
     JwtModule.registerAsync({
       useFactory: (configService: ConfigService<EnvironmentInterface>) => ({
         secret: configService.getOrThrow('jwtSecret'),
@@ -33,10 +37,12 @@ import { RefreshTokenRepository } from './repository/refresh-token.repository.js
   providers: [
     AuthService,
     RegisterUseCase,
-    GenerateTokensUseCase,
+    generateTokensUsecase,
     LoginUseCase,
     RefreshTokensUseCase,
     RefreshTokenRepository,
+    LoginAsUserUsecase,
+    LoginAsSystemAdminUsecase,
   ],
   controllers: [AuthController],
 })

@@ -10,8 +10,7 @@ production: productionEnv,
 };
 
 export default ():EnvironmentInterface=>{
-    const nodeEnv = process.env.Node_ENV || "development";
+    const nodeEnv = process.env.NODE_ENV || 'development';
     const getEnvToLoad = enviroments[nodeEnv] ;
-    console.log(`[Configuration] Loading environment: ${nodeEnv}`);
     return getEnvToLoad();
 }

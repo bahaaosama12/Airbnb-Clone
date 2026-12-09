@@ -8,6 +8,7 @@ import { SignupSwagger } from './swagger/register.swagger.js';
 import { API_TAGS } from '../common/swagger/constant.js';
 import { LoginSwagger } from './swagger/login.swagger.js';
 import { RefreshTokenSwagger } from './swagger/refresh-token.swagger.js';
+import { AuthResponseDto } from './dtos/auth-response.dto.js';
 
 @ApiTags(API_TAGS.AUTH)
 @Controller('auth')
@@ -17,18 +18,18 @@ export class AuthController {
 
   @SignupSwagger()
   @Post('register')
-  register(@Body() body: RegisterDto) {
+  register(@Body() body: RegisterDto): Promise<AuthResponseDto> {
     return this.authService.register(body);
   }
   @LoginSwagger()
   @Post('login')
-  login(@Body() body: LoginDto) {
+  login(@Body() body: LoginDto): Promise<AuthResponseDto> {
     return this.authService.login(body);
   }
 
   @RefreshTokenSwagger()
   @Post('refresh-token')
-  refreshToken(@Body() body: RefreshTokenDto) {
+  refreshToken(@Body() body: RefreshTokenDto): Promise<AuthResponseDto> {
     return this.authService.refreshToken(body);
   }
 }

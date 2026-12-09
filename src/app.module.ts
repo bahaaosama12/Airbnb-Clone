@@ -7,6 +7,7 @@ import { CitiesModule } from './cities/cities.module.js';
 import { CurrenciesModule } from './currencies/currencies.module.js';
 import { UnitCategoriesModule } from './unit-categories/unit-categories.module.js';
 import { AppSettingsModule } from './app-settings/app-settings.module.js';
+import { SystemAdminsModule } from './system-admins/system-admins.module.js';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { AppSettingsModule } from './app-settings/app-settings.module.js';
     CitiesModule,
     CurrenciesModule,
     UnitCategoriesModule,
-    AppSettingsModule]
+    AppSettingsModule,
+    SystemAdminsModule,]
 })
 export class AppModule {}

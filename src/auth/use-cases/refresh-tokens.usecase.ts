@@ -4,21 +4,25 @@ import bcrypt from 'bcryptjs';
 import { RefreshTokenDto } from '../dtos/refresh.dto.js';
 import { ForbiddenException } from '../../common/errors-handling/custom-exceptions/forbidden.exception.js';
 import { BadRequestException } from '../../common/errors-handling/custom-exceptions/bad-request.exception.js';
-import { GenerateTokensUseCase } from './generate-tokens.usecase.js';
+import { generateTokensUsecase } from './generate-tokens.usecase.js';
 import { AuthResponseDto } from '../dtos/auth-response.dto.js';
 import { plainToInstance } from 'class-transformer';
 import { RefreshTokenRepository } from '../repository/refresh-token.repository.js';
+import { Roles } from '../../common/constants/index.js';
 
 @Injectable()
 export class RefreshTokensUseCase {
   constructor(
     private refreshTokenRepository: RefreshTokenRepository,
     private readonly jwtService: JwtService,
-    private readonly generateTokensUseCase: GenerateTokensUseCase,
+    private readonly generateTokensUsecase: generateTokensUsecase,
   ) {}
 
   async execute(body: RefreshTokenDto): Promise<AuthResponseDto> {
-    type RefreshTokenPayload = { userId: string; type: string };
+    type RefreshTokenPayload = {
+      payload: { id: string; role: string };
+      type: string;
+    };
     let decodedToken: RefreshTokenPayload;
     try {
       decodedToken = await this.jwtService.verifyAsync(body.refreshToken);
@@ -31,7 +35,7 @@ export class RefreshTokensUseCase {
     }
 
     const refreshTokenDoc = await this.refreshTokenRepository.findOne({
-      userid: decodedToken.userId,
+      userId: decodedToken.payload.id,
     });
     if (!refreshTokenDoc) throw new ForbiddenException('INVALID REFRESH TOKEN');
 
@@ -44,7 +48,10 @@ export class RefreshTokensUseCase {
       throw new ForbiddenException('INVALID REFRESH TOKEN');
 
     const { accessToken, refreshToken } =
-      await this.generateTokensUseCase.execute(refreshTokenDoc.userid);
+      await this.generateTokensUsecase.execute({
+        id: refreshTokenDoc.userId,
+        role: decodedToken.payload.role as Roles,
+      });
     return plainToInstance(AuthResponseDto, { accessToken, refreshToken });
   }
 }

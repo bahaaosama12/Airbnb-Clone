@@ -1,0 +1,5815 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "description": "Register a new user and receive access and refresh tokens",
+        "operationId": "AuthController_register",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Validation or business logic errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                },
+                "examples": {
+                  "EmailExists": {
+                    "summary": "Email already exists",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "Email already exists"
+                        }
+                      ]
+                    }
+                  },
+                  "PhoneExists": {
+                    "summary": "Phone number already exists",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "Phone number already exists"
+                        }
+                      ]
+                    }
+                  },
+                  "ValidationError": {
+                    "summary": "Invalid input data",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "name should not be empty"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "summary": "Register a new user",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "description": "Authenticate user and receive access and refresh tokens",
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid credentials or validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                },
+                "examples": {
+                  "InvalidCredentials": {
+                    "summary": "Invalid credentials",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "Invalid credentials"
+                        }
+                      ]
+                    }
+                  },
+                  "EmailRequired": {
+                    "summary": "Email is required",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "email should not be empty"
+                        }
+                      ]
+                    }
+                  },
+                  "PasswordRequired": {
+                    "summary": "Password is required",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "password should not be empty"
+                        }
+                      ]
+                    }
+                  },
+                  "InvalidEmail": {
+                    "summary": "Invalid email format",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "email must be an email"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "summary": "User login",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/auth/refresh-token": {
+      "post": {
+        "description": "Generate new access and refresh tokens using a valid refresh token",
+        "operationId": "AuthController_refreshToken",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshTokenDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid token type or validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                },
+                "examples": {
+                  "InvalidTokenType": {
+                    "summary": "Invalid token type",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "Invalid refresh token"
+                        }
+                      ]
+                    }
+                  },
+                  "TokenRequired": {
+                    "summary": "Refresh token is required",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "refreshToken should not be empty"
+                        }
+                      ]
+                    }
+                  },
+                  "TokenMustBeString": {
+                    "summary": "Refresh token must be a string",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "refreshToken must be a string"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - Invalid or expired refresh token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                },
+                "examples": {
+                  "InvalidToken": {
+                    "summary": "Invalid refresh token",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "Invalid refresh token"
+                        }
+                      ]
+                    }
+                  },
+                  "ExpiredToken": {
+                    "summary": "Expired refresh token",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "Invalid refresh token"
+                        }
+                      ]
+                    }
+                  },
+                  "TokenNotFound": {
+                    "summary": "Token not found in database",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "Invalid refresh token"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "summary": "Refresh access token",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "operationId": "AuthController_getMe",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/otp/send": {
+      "post": {
+        "description": "Send an OTP code to the provided email address.",
+        "operationId": "OtpController_sendOtp",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendOtpDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "OTP sent successfully"
+          },
+          "400": {
+            "description": "Bad Request - Validation or sending errors"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Send OTP",
+        "tags": [
+          "OTP"
+        ]
+      }
+    },
+    "/otp/verify": {
+      "post": {
+        "description": "Verify an OTP code for an email address.",
+        "operationId": "OtpController_verifyOtp",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyOtpDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "OTP verified successfully"
+          },
+          "400": {
+            "description": "Bad Request - Invalid OTP"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Verify OTP",
+        "tags": [
+          "OTP"
+        ]
+      }
+    },
+    "/mail/send": {
+      "post": {
+        "description": "Send an email using the configured mail adapter.",
+        "operationId": "MailController_sendEmail",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendEmailDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Email sent successfully"
+          },
+          "400": {
+            "description": "Bad Request - Validation or sending errors"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Send email",
+        "tags": [
+          "Mail"
+        ]
+      }
+    },
+    "/countries": {
+      "post": {
+        "description": "Create a new country",
+        "operationId": "CountriesController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCountryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CountryResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                },
+                "examples": {
+                  "NameRequired": {
+                    "summary": "Name is required",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "name should not be empty"
+                        }
+                      ]
+                    }
+                  },
+                  "CountryCodeRequired": {
+                    "summary": "Country code is required",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "countryCode should not be empty"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a country",
+        "tags": [
+          "Countries"
+        ]
+      },
+      "get": {
+        "description": "Retrieve a paginated list of countries",
+        "operationId": "CountriesController_findAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "minimum": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of items per page",
+            "schema": {
+              "minimum": 1,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "ignoreLimit",
+            "required": false,
+            "in": "query",
+            "description": "Ignore pagination limit and return all results",
+            "schema": {
+              "example": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "Filter by country name",
+            "schema": {
+              "example": "Egypt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "countryCode",
+            "required": false,
+            "in": "query",
+            "description": "Filter by country code",
+            "schema": {
+              "example": "EG",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CountryResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all countries",
+        "tags": [
+          "Countries"
+        ]
+      }
+    },
+    "/countries/{id}": {
+      "get": {
+        "description": "Retrieve a single country by its ID",
+        "operationId": "CountriesController_getCountryById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Country MongoDB ID",
+            "schema": {
+              "example": "60d21b4967d0d8992e610c85",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CountryResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Country not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                },
+                "examples": {
+                  "NotFound": {
+                    "summary": "Country not found",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "Country not found"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get country by ID",
+        "tags": [
+          "Countries"
+        ]
+      },
+      "delete": {
+        "description": "Delete an existing country by its ID",
+        "operationId": "CountriesController_deleteCountryById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Country MongoDB ID",
+            "schema": {
+              "example": "60d21b4967d0d8992e610c85",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Country deleted successfully"
+          },
+          "404": {
+            "description": "Country not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                },
+                "examples": {
+                  "NotFound": {
+                    "summary": "Country not found",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "Country not found"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete country by ID",
+        "tags": [
+          "Countries"
+        ]
+      },
+      "patch": {
+        "description": "Update an existing country by its ID",
+        "operationId": "CountriesController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Country MongoDB ID",
+            "schema": {
+              "example": "60d21b4967d0d8992e610c85",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCountryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CountryResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Country not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                },
+                "examples": {
+                  "NotFound": {
+                    "summary": "Country not found",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "Country not found"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update country by ID",
+        "tags": [
+          "Countries"
+        ]
+      }
+    },
+    "/cities": {
+      "post": {
+        "description": "Create a new city",
+        "operationId": "CitiesController_createCity",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCityDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CityResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                },
+                "examples": {
+                  "NameRequired": {
+                    "summary": "Name is required",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "name should not be empty"
+                        }
+                      ]
+                    }
+                  },
+                  "CountryRequired": {
+                    "summary": "Country is required",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "country should not be empty"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a city",
+        "tags": [
+          "Cities"
+        ]
+      },
+      "get": {
+        "description": "Retrieve a paginated list of cities",
+        "operationId": "CitiesController_findAllCities",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "minimum": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of items per page",
+            "schema": {
+              "minimum": 1,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "ignoreLimit",
+            "required": false,
+            "in": "query",
+            "description": "Ignore pagination limit and return all results",
+            "schema": {
+              "example": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "Filter by city name",
+            "schema": {
+              "example": "Cairo",
+              "type": "string"
+            }
+          },
+          {
+            "name": "country",
+            "required": false,
+            "in": "query",
+            "description": "Filter by country ID",
+            "schema": {
+              "example": "60d21b4967d0d8992e610c85",
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "countryId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CityResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all cities",
+        "tags": [
+          "Cities"
+        ]
+      }
+    },
+    "/cities/{id}": {
+      "get": {
+        "description": "Retrieve a single city by its ID",
+        "operationId": "CitiesController_findCityById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CityResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "City not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                },
+                "examples": {
+                  "NotFound": {
+                    "summary": "City not found",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "City not found"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get city by ID",
+        "tags": [
+          "Cities"
+        ]
+      },
+      "patch": {
+        "description": "Update an existing city by its ID",
+        "operationId": "CitiesController_updateCity",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCityDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CityResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "City not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                },
+                "examples": {
+                  "NotFound": {
+                    "summary": "City not found",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "City not found"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update city by ID",
+        "tags": [
+          "Cities"
+        ]
+      },
+      "delete": {
+        "description": "Delete an existing city by its ID",
+        "operationId": "CitiesController_deleteCity",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "City deleted successfully"
+          },
+          "404": {
+            "description": "City not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                },
+                "examples": {
+                  "NotFound": {
+                    "summary": "City not found",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "City not found"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete city by ID",
+        "tags": [
+          "Cities"
+        ]
+      }
+    },
+    "/currencies": {
+      "post": {
+        "description": "Create a new currency",
+        "operationId": "CurrenciesController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCurrencyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrencyResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                },
+                "examples": {
+                  "NameRequired": {
+                    "summary": "Name is required",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "name should not be empty"
+                        }
+                      ]
+                    }
+                  },
+                  "CurrencyCodeRequired": {
+                    "summary": "Currency code is required",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "currencyCode should not be empty"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a currency",
+        "tags": [
+          "Currencies"
+        ]
+      },
+      "get": {
+        "description": "Retrieve a paginated list of currencies",
+        "operationId": "CurrenciesController_findAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "minimum": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of items per page",
+            "schema": {
+              "minimum": 1,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "ignoreLimit",
+            "required": false,
+            "in": "query",
+            "description": "Ignore pagination limit and return all results",
+            "schema": {
+              "example": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "Filter by currency name",
+            "schema": {
+              "example": "Egyptian Pound",
+              "type": "string"
+            }
+          },
+          {
+            "name": "currencyCode",
+            "required": false,
+            "in": "query",
+            "description": "Filter by currency code",
+            "schema": {
+              "example": "EGP",
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CurrencyResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all currencies",
+        "tags": [
+          "Currencies"
+        ]
+      }
+    },
+    "/currencies/{id}": {
+      "get": {
+        "description": "Retrieve a single currency by its ID",
+        "operationId": "CurrenciesController_getCurrencyById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Currency MongoDB ID",
+            "schema": {
+              "example": "60d21b4967d0d8992e610c85",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrencyResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Currency not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                },
+                "examples": {
+                  "NotFound": {
+                    "summary": "Currency not found",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "Currency not found"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get currency by ID",
+        "tags": [
+          "Currencies"
+        ]
+      },
+      "delete": {
+        "description": "Delete an existing currency by its ID",
+        "operationId": "CurrenciesController_deleteCurrencyById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Currency MongoDB ID",
+            "schema": {
+              "example": "60d21b4967d0d8992e610c85",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Currency deleted successfully"
+          },
+          "404": {
+            "description": "Currency not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                },
+                "examples": {
+                  "NotFound": {
+                    "summary": "Currency not found",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "Currency not found"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete currency by ID",
+        "tags": [
+          "Currencies"
+        ]
+      },
+      "patch": {
+        "description": "Update an existing currency by its ID",
+        "operationId": "CurrenciesController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Currency MongoDB ID",
+            "schema": {
+              "example": "60d21b4967d0d8992e610c85",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCurrencyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrencyResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Currency not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                },
+                "examples": {
+                  "NotFound": {
+                    "summary": "Currency not found",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "Currency not found"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update currency by ID",
+        "tags": [
+          "Currencies"
+        ]
+      }
+    },
+    "/unit-categories": {
+      "post": {
+        "description": "Create a new unit category",
+        "operationId": "UnitCategoriesController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUnitCategoryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnitCategoryResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                },
+                "examples": {
+                  "NameRequired": {
+                    "summary": "Name is required",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "name should not be empty"
+                        }
+                      ]
+                    }
+                  },
+                  "IconRequired": {
+                    "summary": "Icon is required",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "icon should not be empty"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a unit category",
+        "tags": [
+          "Unit Categories"
+        ]
+      },
+      "get": {
+        "description": "Retrieve a paginated list of unit categories",
+        "operationId": "UnitCategoriesController_findAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "minimum": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of items per page",
+            "schema": {
+              "minimum": 1,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "ignoreLimit",
+            "required": false,
+            "in": "query",
+            "description": "Ignore pagination limit and return all results",
+            "schema": {
+              "example": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "description": "Filter by unit category name",
+            "schema": {
+              "example": "Apartment",
+              "type": "string"
+            }
+          },
+          {
+            "name": "icon",
+            "required": false,
+            "in": "query",
+            "description": "Filter by icon",
+            "schema": {
+              "example": "fa-building",
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UnitCategoryResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all unit categories",
+        "tags": [
+          "Unit Categories"
+        ]
+      }
+    },
+    "/unit-categories/{id}": {
+      "get": {
+        "description": "Retrieve a single unit category by its ID",
+        "operationId": "UnitCategoriesController_getUnitCategoryById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Unit category MongoDB ID",
+            "schema": {
+              "example": "60d21b4967d0d8992e610c85",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnitCategoryResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unit category not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                },
+                "examples": {
+                  "NotFound": {
+                    "summary": "Unit category not found",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "Unit category not found"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get unit category by ID",
+        "tags": [
+          "Unit Categories"
+        ]
+      },
+      "delete": {
+        "description": "Delete an existing unit category by its ID",
+        "operationId": "UnitCategoriesController_deleteUnitCategoryById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Unit category MongoDB ID",
+            "schema": {
+              "example": "60d21b4967d0d8992e610c85",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Unit category deleted successfully"
+          },
+          "404": {
+            "description": "Unit category not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                },
+                "examples": {
+                  "NotFound": {
+                    "summary": "Unit category not found",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "Unit category not found"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete unit category by ID",
+        "tags": [
+          "Unit Categories"
+        ]
+      },
+      "patch": {
+        "description": "Update an existing unit category by its ID",
+        "operationId": "UnitCategoriesController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Unit category MongoDB ID",
+            "schema": {
+              "example": "60d21b4967d0d8992e610c85",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUnitCategoryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnitCategoryResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unit category not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                },
+                "examples": {
+                  "NotFound": {
+                    "summary": "Unit category not found",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "Unit category not found"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update unit category by ID",
+        "tags": [
+          "Unit Categories"
+        ]
+      }
+    },
+    "/app-settings": {
+      "put": {
+        "description": "Create or update the application settings",
+        "operationId": "AppSettingsController_upsertAppSettings",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertAppSettingsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppSettingsResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Validation errors",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                },
+                "examples": {
+                  "VatRateMax": {
+                    "summary": "VAT rate exceeds maximum",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "vatRate must not be greater than 25"
+                        }
+                      ]
+                    }
+                  },
+                  "MinPriceMin": {
+                    "summary": "Min price below minimum",
+                    "value": {
+                      "errors": [
+                        {
+                          "message": "minPrice must not be less than 0"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "System admin role required"
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Upsert app settings",
+        "tags": [
+          "App Settings"
+        ]
+      },
+      "get": {
+        "description": "Retrieve the current application settings",
+        "operationId": "AppSettingsController_findAppSettings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppSettingsResponseDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "string",
+                            "example": "Internal server error"
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "errors"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get app settings",
+        "tags": [
+          "App Settings"
+        ]
+      }
+    },
+    "/units": {
+      "post": {
+        "description": "Create a new unit for the authenticated user with uploaded photos.",
+        "operationId": "UnitsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "photos",
+                  "title",
+                  "description",
+                  "address",
+                  "costPerDay",
+                  "country",
+                  "city",
+                  "unitCategory",
+                  "roomsCount",
+                  "adultsCount",
+                  "kidsCount",
+                  "hasInternetService",
+                  "hasKitchen"
+                ],
+                "properties": {
+                  "photos": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    }
+                  },
+                  "title": {
+                    "type": "string",
+                    "example": "Modern apartment in Cairo"
+                  },
+                  "description": {
+                    "type": "string",
+                    "example": "Comfortable apartment near downtown Cairo."
+                  },
+                  "address": {
+                    "type": "string",
+                    "example": "12 Nile Street, Cairo"
+                  },
+                  "costPerDay": {
+                    "type": "number",
+                    "example": 1200
+                  },
+                  "country": {
+                    "type": "string",
+                    "example": "60d21b4967d0d8992e610c85"
+                  },
+                  "city": {
+                    "type": "string",
+                    "example": "60d21b4967d0d8992e610c85"
+                  },
+                  "unitCategory": {
+                    "type": "string",
+                    "example": "60d21b4967d0d8992e610c85"
+                  },
+                  "roomsCount": {
+                    "type": "number",
+                    "example": 2
+                  },
+                  "adultsCount": {
+                    "type": "number",
+                    "example": 2
+                  },
+                  "kidsCount": {
+                    "type": "number",
+                    "example": 1
+                  },
+                  "hasInternetService": {
+                    "type": "boolean",
+                    "example": true
+                  },
+                  "hasKitchen": {
+                    "type": "boolean",
+                    "example": true
+                  },
+                  "hasPrivateGarage": {
+                    "type": "boolean",
+                    "example": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnitResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Validation errors"
+          },
+          "415": {
+            "description": "Unsupported Media Type - Invalid file upload"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a unit",
+        "tags": [
+          "Units"
+        ]
+      },
+      "get": {
+        "description": "Retrieve a paginated list of active units.",
+        "operationId": "UnitsController_findAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "minimum": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of items per page",
+            "schema": {
+              "minimum": 1,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "ignoreLimit",
+            "required": false,
+            "in": "query",
+            "description": "Ignore pagination limit and return all results",
+            "schema": {
+              "example": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "title",
+            "required": false,
+            "in": "query",
+            "description": "Filter by unit title",
+            "schema": {
+              "example": "apartment",
+              "type": "string"
+            }
+          },
+          {
+            "name": "country",
+            "required": false,
+            "in": "query",
+            "description": "Filter by country MongoDB ID",
+            "schema": {
+              "example": "60d21b4967d0d8992e610c85",
+              "type": "string"
+            }
+          },
+          {
+            "name": "city",
+            "required": false,
+            "in": "query",
+            "description": "Filter by city MongoDB ID",
+            "schema": {
+              "example": "60d21b4967d0d8992e610c85",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UnitResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Get all active units",
+        "tags": [
+          "Units"
+        ]
+      }
+    },
+    "/units/{id}": {
+      "patch": {
+        "description": "Update an existing unit owned by the authenticated user.",
+        "operationId": "UnitsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUnitDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnitResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Validation errors"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Unit not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update unit",
+        "tags": [
+          "Units"
+        ]
+      },
+      "get": {
+        "description": "Retrieve a single active unit by its ID.",
+        "operationId": "UnitsController_findById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnitResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unit not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Get unit by ID",
+        "tags": [
+          "Units"
+        ]
+      },
+      "delete": {
+        "description": "Soft delete a unit owned by the authenticated user.",
+        "operationId": "UnitsController_delete",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Unit deleted successfully"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Unit not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete unit",
+        "tags": [
+          "Units"
+        ]
+      }
+    },
+    "/units/me": {
+      "get": {
+        "description": "Retrieve a paginated list of units owned by the authenticated user.",
+        "operationId": "UnitsController_findAllByUser",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "minimum": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of items per page",
+            "schema": {
+              "minimum": 1,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "ignoreLimit",
+            "required": false,
+            "in": "query",
+            "description": "Ignore pagination limit and return all results",
+            "schema": {
+              "example": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "title",
+            "required": false,
+            "in": "query",
+            "description": "Filter by unit title",
+            "schema": {
+              "example": "apartment",
+              "type": "string"
+            }
+          },
+          {
+            "name": "country",
+            "required": false,
+            "in": "query",
+            "description": "Filter by country MongoDB ID",
+            "schema": {
+              "example": "60d21b4967d0d8992e610c85",
+              "type": "string"
+            }
+          },
+          {
+            "name": "city",
+            "required": false,
+            "in": "query",
+            "description": "Filter by city MongoDB ID",
+            "schema": {
+              "example": "60d21b4967d0d8992e610c85",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UnitResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get my units",
+        "tags": [
+          "Units"
+        ]
+      }
+    },
+    "/units/{id}/activate": {
+      "patch": {
+        "description": "Activate a unit owned by the authenticated user.",
+        "operationId": "UnitsController_activate",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnitResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Unit not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Activate unit",
+        "tags": [
+          "Units"
+        ]
+      }
+    },
+    "/units/{id}/deactivate": {
+      "patch": {
+        "description": "Deactivate a unit owned by the authenticated user.",
+        "operationId": "UnitsController_deactivate",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnitResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Unit not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Deactivate unit",
+        "tags": [
+          "Units"
+        ]
+      }
+    },
+    "/units/{id}/photos": {
+      "delete": {
+        "description": "Delete one or more photos from a unit.",
+        "operationId": "UnitsController_deletePhotos",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteUnitPhotosDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Unit photos deleted successfully"
+          },
+          "400": {
+            "description": "Bad Request - Validation errors"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Unit not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete unit photos",
+        "tags": [
+          "Units"
+        ]
+      },
+      "patch": {
+        "description": "Upload replacement photos for a unit.",
+        "operationId": "UnitsController_updatePhotos",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "photos"
+                ],
+                "properties": {
+                  "photos": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnitResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Unit not found"
+          },
+          "415": {
+            "description": "Unsupported Media Type - Invalid file upload"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update unit photos",
+        "tags": [
+          "Units"
+        ]
+      }
+    },
+    "/units/{id}/reviews": {
+      "get": {
+        "description": "Retrieve a paginated list of reviews for a unit.",
+        "operationId": "UnitsController_findUnitReviews",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "minimum": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of items per page",
+            "schema": {
+              "minimum": 1,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "ignoreLimit",
+            "required": false,
+            "in": "query",
+            "description": "Ignore pagination limit and return all results",
+            "schema": {
+              "example": false,
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UnitReviewsDto"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unit not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Get unit reviews",
+        "tags": [
+          "Units"
+        ]
+      }
+    },
+    "/bookings/check-availability": {
+      "get": {
+        "description": "Check whether a unit is available for the requested dates and return pricing details.",
+        "operationId": "BookingsController_checkAvailability",
+        "parameters": [
+          {
+            "name": "unit",
+            "required": true,
+            "in": "query",
+            "description": "Unit MongoDB ID",
+            "schema": {
+              "example": "60d21b4967d0d8992e610c85",
+              "type": "string"
+            }
+          },
+          {
+            "name": "checkIn",
+            "required": true,
+            "in": "query",
+            "description": "Check-in date",
+            "schema": {
+              "example": "2026-08-01T00:00:00.000Z",
+              "type": "string"
+            }
+          },
+          {
+            "name": "checkOut",
+            "required": true,
+            "in": "query",
+            "description": "Check-out date",
+            "schema": {
+              "example": "2026-08-05T00:00:00.000Z",
+              "type": "string"
+            }
+          },
+          {
+            "name": "adultsCount",
+            "required": false,
+            "in": "query",
+            "description": "Number of adults",
+            "schema": {
+              "example": 2,
+              "type": "number"
+            }
+          },
+          {
+            "name": "kidsCount",
+            "required": false,
+            "in": "query",
+            "description": "Number of kids",
+            "schema": {
+              "example": 1,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AvailabilityResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Validation errors"
+          },
+          "404": {
+            "description": "Unit not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Check unit availability",
+        "tags": [
+          "Bookings"
+        ]
+      }
+    },
+    "/bookings": {
+      "post": {
+        "description": "Create a booking request for the authenticated user.",
+        "operationId": "BookingsController_createBooking",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Validation or booking rule errors"
+          },
+          "404": {
+            "description": "Unit not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Create a booking",
+        "tags": [
+          "Bookings"
+        ]
+      },
+      "get": {
+        "description": "Retrieve a paginated list of all bookings.",
+        "operationId": "BookingsController_findAll",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "minimum": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of items per page",
+            "schema": {
+              "minimum": 1,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "ignoreLimit",
+            "required": false,
+            "in": "query",
+            "description": "Ignore pagination limit and return all results",
+            "schema": {
+              "example": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "Filter by booking status",
+            "schema": {
+              "enum": [
+                "PENDING",
+                "CONFIRMED",
+                "DECLINED",
+                "CANCELLED",
+                "COMPLETED"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "unit",
+            "required": false,
+            "in": "query",
+            "description": "Filter by unit MongoDB ID",
+            "schema": {
+              "example": "60d21b4967d0d8992e610c85",
+              "type": "string"
+            }
+          },
+          {
+            "name": "checkIn",
+            "required": false,
+            "in": "query",
+            "description": "Filter bookings from this check-in date",
+            "schema": {
+              "example": "2026-08-01T00:00:00.000Z",
+              "type": "string"
+            }
+          },
+          {
+            "name": "checkOut",
+            "required": false,
+            "in": "query",
+            "description": "Filter bookings until this check-out date",
+            "schema": {
+              "example": "2026-08-05T00:00:00.000Z",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortByCreatedAt",
+            "required": false,
+            "in": "query",
+            "description": "Sort by creation date",
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortByTotalAmount",
+            "required": false,
+            "in": "query",
+            "description": "Sort by total amount",
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "userType",
+            "required": false,
+            "in": "query",
+            "description": "Filter bookings by user participation type",
+            "schema": {
+              "enum": [
+                "guest",
+                "host"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BookingResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get all bookings",
+        "tags": [
+          "Bookings"
+        ]
+      }
+    },
+    "/bookings/me": {
+      "get": {
+        "description": "Retrieve a paginated list of bookings for the authenticated user.",
+        "operationId": "BookingsController_findMine",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "minimum": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of items per page",
+            "schema": {
+              "minimum": 1,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "ignoreLimit",
+            "required": false,
+            "in": "query",
+            "description": "Ignore pagination limit and return all results",
+            "schema": {
+              "example": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "Filter by booking status",
+            "schema": {
+              "enum": [
+                "PENDING",
+                "CONFIRMED",
+                "DECLINED",
+                "CANCELLED",
+                "COMPLETED"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "unit",
+            "required": false,
+            "in": "query",
+            "description": "Filter by unit MongoDB ID",
+            "schema": {
+              "example": "60d21b4967d0d8992e610c85",
+              "type": "string"
+            }
+          },
+          {
+            "name": "checkIn",
+            "required": false,
+            "in": "query",
+            "description": "Filter bookings from this check-in date",
+            "schema": {
+              "example": "2026-08-01T00:00:00.000Z",
+              "type": "string"
+            }
+          },
+          {
+            "name": "checkOut",
+            "required": false,
+            "in": "query",
+            "description": "Filter bookings until this check-out date",
+            "schema": {
+              "example": "2026-08-05T00:00:00.000Z",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortByCreatedAt",
+            "required": false,
+            "in": "query",
+            "description": "Sort by creation date",
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortByTotalAmount",
+            "required": false,
+            "in": "query",
+            "description": "Sort by total amount",
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "userType",
+            "required": false,
+            "in": "query",
+            "description": "Filter bookings by user participation type",
+            "schema": {
+              "enum": [
+                "guest",
+                "host"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BookingResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get my bookings",
+        "tags": [
+          "Bookings"
+        ]
+      }
+    },
+    "/bookings/{id}": {
+      "get": {
+        "description": "Retrieve a booking by its ID.",
+        "operationId": "BookingsController_findById",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Booking not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get booking by ID",
+        "tags": [
+          "Bookings"
+        ]
+      },
+      "patch": {
+        "description": "Update an existing booking request by its guest.",
+        "operationId": "BookingsController_updateByGuest",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateBookingRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Validation or booking rule errors"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Booking not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update booking by guest",
+        "tags": [
+          "Bookings"
+        ]
+      }
+    },
+    "/bookings/{id}/cancel": {
+      "patch": {
+        "description": "Cancel a booking as the authenticated guest.",
+        "operationId": "BookingsController_cancelByGuest",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelBookingByGuestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid booking"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Booking not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Cancel booking by guest",
+        "tags": [
+          "Bookings"
+        ]
+      }
+    },
+    "/bookings/{id}/status": {
+      "patch": {
+        "description": "Change a booking status as the host of the booked unit.",
+        "operationId": "BookingsController_changeStatusByHost",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeBookingStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid status"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Booking not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Change booking status by host",
+        "tags": [
+          "Bookings"
+        ]
+      }
+    },
+    "/bookings/{id}/submit-review": {
+      "patch": {
+        "description": "Submit a guest review for a completed booking.",
+        "operationId": "BookingsController_reviewBooking",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuestReviewDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request - Invalid review or booking state"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Booking not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Submit booking review",
+        "tags": [
+          "Bookings"
+        ]
+      }
+    },
+    "/unit-favorites/{unitId}": {
+      "post": {
+        "description": "Add a unit to the authenticated user favorites.",
+        "operationId": "UnitFavoritesController_addFavorite",
+        "parameters": [
+          {
+            "name": "unitId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Favorite added successfully"
+          },
+          "400": {
+            "description": "Bad Request - Invalid unit"
+          },
+          "404": {
+            "description": "Unit not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Add unit favorite",
+        "tags": [
+          "Unit Favorites"
+        ]
+      },
+      "delete": {
+        "description": "Remove a unit from the authenticated user favorites.",
+        "operationId": "UnitFavoritesController_removeFavorite",
+        "parameters": [
+          {
+            "name": "unitId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Favorite removed successfully"
+          },
+          "404": {
+            "description": "Favorite or unit not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Remove unit favorite",
+        "tags": [
+          "Unit Favorites"
+        ]
+      }
+    },
+    "/unit-favorites": {
+      "get": {
+        "description": "Retrieve a paginated list of favorite units for the authenticated user.",
+        "operationId": "UnitFavoritesController_getFavorites",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "minimum": 1,
+              "example": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of items per page",
+            "schema": {
+              "minimum": 1,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "ignoreLimit",
+            "required": false,
+            "in": "query",
+            "description": "Ignore pagination limit and return all results",
+            "schema": {
+              "example": false,
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UnitFavoriteResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Get my unit favorites",
+        "tags": [
+          "Unit Favorites"
+        ]
+      }
+    },
+    "/forget-password/send": {
+      "post": {
+        "description": "Send a forget-password OTP code to the provided email address.",
+        "operationId": "ForgetPasswordController_sendForgetPasswordOtp",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendForgetPasswordOtpDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Forget-password OTP sent successfully"
+          },
+          "400": {
+            "description": "Bad Request - Validation or sending errors"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Send forget-password OTP",
+        "tags": [
+          "Forget Password"
+        ]
+      }
+    },
+    "/forget-password/verify": {
+      "post": {
+        "description": "Verify a forget-password OTP code for an email address.",
+        "operationId": "ForgetPasswordController_verifyForgetPasswordOtp",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyForgetPasswordOtpDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Forget-password OTP verified successfully"
+          },
+          "400": {
+            "description": "Bad Request - Invalid OTP"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Verify forget-password OTP",
+        "tags": [
+          "Forget Password"
+        ]
+      }
+    },
+    "/forget-password/reset": {
+      "post": {
+        "description": "Reset a user password after OTP verification.",
+        "operationId": "ForgetPasswordController_resetPassword",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetPasswordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Password reset successfully"
+          },
+          "400": {
+            "description": "Bad Request - Validation or reset errors"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Reset password",
+        "tags": [
+          "Forget Password"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Airbnb Clone API",
+    "description": "This is the apis for airbnb clone",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [
+    {
+      "name": "OTP",
+      "description": ""
+    },
+    {
+      "name": "Forget Password",
+      "description": ""
+    },
+    {
+      "name": "Auth",
+      "description": ""
+    },
+    {
+      "name": "Countries",
+      "description": ""
+    },
+    {
+      "name": "Cities",
+      "description": ""
+    },
+    {
+      "name": "Currencies",
+      "description": ""
+    },
+    {
+      "name": "Unit Categories",
+      "description": ""
+    },
+    {
+      "name": "App Settings",
+      "description": ""
+    },
+    {
+      "name": "Units",
+      "description": ""
+    },
+    {
+      "name": "Unit Favorites",
+      "description": ""
+    },
+    {
+      "name": "Bookings",
+      "description": ""
+    },
+    {
+      "name": "Mail",
+      "description": ""
+    }
+  ],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "RegisterDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "User Name  ",
+            "example": "John Doe"
+          },
+          "email": {
+            "type": "string",
+            "description": "User Email address ",
+            "example": "john.doe@example.com"
+          },
+          "phoneNumber": {
+            "type": "string",
+            "description": "User Phone number",
+            "example": "+1234567890"
+          },
+          "password": {
+            "type": "string",
+            "description": "User Password",
+            "example": "SecurePassword123"
+          },
+          "otpCode": {
+            "type": "string",
+            "description": "Verified email OTP",
+            "example": "123456"
+          }
+        },
+        "required": [
+          "name",
+          "email",
+          "phoneNumber",
+          "password",
+          "otpCode"
+        ]
+      },
+      "AuthResponseDto": {
+        "type": "object",
+        "properties": {
+          "accessToken": {
+            "type": "string",
+            "description": "Access token for authentication",
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+          },
+          "refreshToken": {
+            "type": "string",
+            "description": "Refresh token for authentication",
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+          }
+        },
+        "required": [
+          "accessToken",
+          "refreshToken"
+        ]
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "User email address",
+            "example": "john.doe@example.com"
+          },
+          "password": {
+            "type": "string",
+            "description": "User password",
+            "example": "password123"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "user"
+            ],
+            "description": "actor role",
+            "example": "user"
+          }
+        },
+        "required": [
+          "email",
+          "password",
+          "role"
+        ]
+      },
+      "RefreshTokenDto": {
+        "type": "object",
+        "properties": {
+          "refreshToken": {
+            "type": "string",
+            "description": "JWT refresh token",
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+          }
+        },
+        "required": [
+          "refreshToken"
+        ]
+      },
+      "SendOtpDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Email address that will receive the OTP",
+            "example": "user@example.com"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "VerifyOtpDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Email address that received the OTP",
+            "example": "user@example.com"
+          },
+          "code": {
+            "type": "string",
+            "description": "OTP code",
+            "example": "123456"
+          }
+        },
+        "required": [
+          "email",
+          "code"
+        ]
+      },
+      "SendEmailDto": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "Recipient email address",
+            "example": "user@example.com"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Email subject",
+            "example": "Welcome to Airbnb Clone"
+          },
+          "text": {
+            "type": "string",
+            "description": "Plain text email body",
+            "example": "Welcome to Airbnb Clone."
+          }
+        },
+        "required": [
+          "to",
+          "subject",
+          "text"
+        ]
+      },
+      "CreateCountryDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Country name",
+            "example": "Egypt"
+          },
+          "countryCode": {
+            "type": "string",
+            "description": "ISO country code",
+            "example": "EG"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "CountryResponseDto": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string",
+            "description": "Country ID",
+            "example": "60d21b4967d0d8992e610c85"
+          },
+          "name": {
+            "type": "string",
+            "description": "Country name",
+            "example": "Egypt"
+          },
+          "countryCode": {
+            "type": "string",
+            "description": "ISO country code",
+            "example": "EG"
+          }
+        },
+        "required": [
+          "_id",
+          "name",
+          "countryCode"
+        ]
+      },
+      "UpdateCountryDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Country name",
+            "example": "Egypt"
+          },
+          "countryCode": {
+            "type": "string",
+            "description": "ISO country code",
+            "example": "EG"
+          }
+        }
+      },
+      "CreateCityDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "City name",
+            "example": "Cairo"
+          },
+          "country": {
+            "type": "string",
+            "description": "Country MongoDB ID",
+            "example": "60d21b4967d0d8992e610c85"
+          }
+        },
+        "required": [
+          "name",
+          "country"
+        ]
+      },
+      "CityResponseDto": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string",
+            "description": "City ID",
+            "example": "60d21b4967d0d8992e610c85"
+          },
+          "name": {
+            "type": "string",
+            "description": "City name",
+            "example": "Cairo"
+          },
+          "country": {
+            "type": "string",
+            "description": "Country ID",
+            "example": "60d21b4967d0d8992e610c85"
+          }
+        },
+        "required": [
+          "_id",
+          "name",
+          "country"
+        ]
+      },
+      "UpdateCityDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "City name",
+            "example": "Cairo"
+          },
+          "country": {
+            "type": "string",
+            "description": "Country MongoDB ID",
+            "example": "60d21b4967d0d8992e610c85"
+          }
+        }
+      },
+      "CreateCurrencyDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Currency name",
+            "example": "Egyptian Pound"
+          },
+          "currencyCode": {
+            "type": "string",
+            "description": "ISO currency code",
+            "example": "EGP"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "CurrencyResponseDto": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string",
+            "description": "Currency ID",
+            "example": "60d21b4967d0d8992e610c85"
+          },
+          "name": {
+            "type": "string",
+            "description": "Currency name",
+            "example": "Egyptian Pound"
+          },
+          "currencyCode": {
+            "type": "string",
+            "description": "ISO currency code",
+            "example": "EGP"
+          }
+        },
+        "required": [
+          "_id",
+          "name",
+          "currencyCode"
+        ]
+      },
+      "UpdateCurrencyDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Currency name",
+            "example": "Egyptian Pound"
+          },
+          "currencyCode": {
+            "type": "string",
+            "description": "ISO currency code",
+            "example": "EGP"
+          }
+        }
+      },
+      "CreateUnitCategoryDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Unit category name",
+            "example": "Apartment"
+          },
+          "icon": {
+            "type": "string",
+            "description": "Icon identifier or URL",
+            "example": "fa-building"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "UnitCategoryResponseDto": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string",
+            "description": "Unit category ID",
+            "example": "60d21b4967d0d8992e610c85"
+          },
+          "name": {
+            "type": "string",
+            "description": "Unit category name",
+            "example": "Apartment"
+          },
+          "icon": {
+            "type": "string",
+            "description": "Icon identifier or URL",
+            "example": "fa-building"
+          }
+        },
+        "required": [
+          "_id",
+          "name",
+          "icon"
+        ]
+      },
+      "UpdateUnitCategoryDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Unit category name",
+            "example": "Apartment"
+          },
+          "icon": {
+            "type": "string",
+            "description": "Icon identifier or URL",
+            "example": "fa-building"
+          }
+        }
+      },
+      "UpsertAppSettingsDto": {
+        "type": "object",
+        "properties": {
+          "vatRate": {
+            "type": "number",
+            "description": "VAT rate percentage (0-25)",
+            "example": 14,
+            "minimum": 0,
+            "maximum": 25
+          },
+          "minPrice": {
+            "type": "number",
+            "description": "Minimum listing price",
+            "example": 100,
+            "minimum": 0
+          }
+        }
+      },
+      "AppSettingsResponseDto": {
+        "type": "object",
+        "properties": {
+          "vatRate": {
+            "type": "number",
+            "description": "VAT rate percentage (0-25)",
+            "example": 14
+          },
+          "minPrice": {
+            "type": "number",
+            "description": "Minimum listing price",
+            "example": 100
+          }
+        },
+        "required": [
+          "vatRate",
+          "minPrice"
+        ]
+      },
+      "UnitResponseDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Unit title",
+            "example": "Modern apartment in Cairo"
+          },
+          "description": {
+            "type": "string",
+            "description": "Unit description",
+            "example": "Comfortable apartment near downtown Cairo."
+          },
+          "address": {
+            "type": "string",
+            "description": "Unit address",
+            "example": "12 Nile Street, Cairo"
+          },
+          "photos": {
+            "description": "Unit photo URLs",
+            "example": [
+              "https://example.com/unit-photo.jpg"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "costPerDay": {
+            "type": "number",
+            "description": "Cost per day",
+            "example": 1200
+          },
+          "country": {
+            "type": "string",
+            "description": "Country MongoDB ID",
+            "example": "60d21b4967d0d8992e610c85"
+          },
+          "city": {
+            "type": "string",
+            "description": "City MongoDB ID",
+            "example": "60d21b4967d0d8992e610c85"
+          },
+          "unitCategory": {
+            "type": "string",
+            "description": "Unit category MongoDB ID",
+            "example": "60d21b4967d0d8992e610c85"
+          },
+          "user": {
+            "type": "string",
+            "description": "Owner user MongoDB ID",
+            "example": "60d21b4967d0d8992e610c85"
+          },
+          "roomsCount": {
+            "type": "number",
+            "description": "Number of rooms",
+            "example": 2
+          },
+          "adultsCount": {
+            "type": "number",
+            "description": "Allowed adults count",
+            "example": 2
+          },
+          "kidsCount": {
+            "type": "number",
+            "description": "Allowed kids count",
+            "example": 1
+          },
+          "hasInternetService": {
+            "type": "boolean",
+            "description": "Whether internet is available",
+            "example": true
+          },
+          "hasKitchen": {
+            "type": "boolean",
+            "description": "Whether a kitchen is available",
+            "example": true
+          },
+          "hasPrivateGarage": {
+            "type": "boolean",
+            "description": "Whether a private garage is available",
+            "example": false
+          },
+          "avgRate": {
+            "type": "number",
+            "description": "Average unit rating",
+            "example": 4.7
+          },
+          "rateCount": {
+            "type": "number",
+            "description": "Unit ratings count",
+            "example": 15
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "description": "Whether the unit is deleted",
+            "example": false
+          },
+          "isActive": {
+            "type": "boolean",
+            "description": "Whether the unit is active",
+            "example": true
+          }
+        },
+        "required": [
+          "title",
+          "description",
+          "address",
+          "photos",
+          "costPerDay",
+          "country",
+          "city",
+          "unitCategory",
+          "user",
+          "roomsCount",
+          "adultsCount",
+          "kidsCount",
+          "hasInternetService",
+          "hasKitchen",
+          "hasPrivateGarage",
+          "avgRate",
+          "rateCount",
+          "isDeleted",
+          "isActive"
+        ]
+      },
+      "UpdateUnitDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Unit title",
+            "example": "Updated apartment title",
+            "minLength": 5,
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string",
+            "description": "Unit description",
+            "example": "Updated apartment description."
+          },
+          "address": {
+            "type": "string",
+            "description": "Unit address",
+            "example": "14 Nile Street, Cairo"
+          },
+          "costPerDay": {
+            "type": "number",
+            "description": "Cost per day",
+            "example": 1300
+          },
+          "country": {
+            "type": "string",
+            "description": "Country MongoDB ID",
+            "example": "60d21b4967d0d8992e610c85"
+          },
+          "city": {
+            "type": "string",
+            "description": "City MongoDB ID",
+            "example": "60d21b4967d0d8992e610c85"
+          },
+          "unitCategory": {
+            "type": "string",
+            "description": "Unit category MongoDB ID",
+            "example": "60d21b4967d0d8992e610c85"
+          },
+          "roomsCount": {
+            "type": "number",
+            "description": "Number of rooms",
+            "example": 3
+          },
+          "adultsCount": {
+            "type": "number",
+            "description": "Allowed adults count",
+            "example": 3
+          },
+          "kidsCount": {
+            "type": "number",
+            "description": "Allowed kids count",
+            "example": 1
+          },
+          "hasInternetService": {
+            "type": "boolean",
+            "description": "Whether internet is available",
+            "example": true
+          },
+          "hasKitchen": {
+            "type": "boolean",
+            "description": "Whether a kitchen is available",
+            "example": true
+          },
+          "hasPrivateGarage": {
+            "type": "boolean",
+            "description": "Whether a private garage is available",
+            "example": false
+          }
+        }
+      },
+      "DeleteUnitPhotosDto": {
+        "type": "object",
+        "properties": {
+          "photos": {
+            "description": "Photo URLs to delete from the unit",
+            "example": [
+              "https://example.com/unit-photo.jpg"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "photos"
+        ]
+      },
+      "UnitReviewsDto": {
+        "type": "object",
+        "properties": {
+          "guest": {
+            "type": "string",
+            "description": "Guest user details or ID",
+            "example": "60d21b4967d0d8992e610c85"
+          },
+          "rating": {
+            "type": "number",
+            "description": "Review rating from 1 to 5",
+            "example": 5
+          },
+          "comment": {
+            "type": "string",
+            "description": "Review comment",
+            "example": "Great stay and very clean unit."
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "Review creation date",
+            "example": "2026-08-06T00:00:00.000Z"
+          }
+        },
+        "required": [
+          "guest",
+          "rating",
+          "comment",
+          "createdAt"
+        ]
+      },
+      "AvailabilityResponseDto": {
+        "type": "object",
+        "properties": {
+          "available": {
+            "type": "boolean",
+            "description": "Whether the unit is available",
+            "example": true
+          },
+          "daysCount": {
+            "type": "number",
+            "description": "Number of booked days",
+            "example": 4
+          },
+          "pricePerDay": {
+            "type": "number",
+            "description": "Unit price per day",
+            "example": 1200
+          },
+          "bookingAmount": {
+            "type": "number",
+            "description": "Booking amount before VAT",
+            "example": 4800
+          },
+          "vatAmount": {
+            "type": "number",
+            "description": "VAT amount",
+            "example": 672
+          },
+          "totalAmount": {
+            "type": "number",
+            "description": "Total amount including VAT",
+            "example": 5472
+          }
+        },
+        "required": [
+          "available",
+          "daysCount",
+          "pricePerDay",
+          "bookingAmount",
+          "vatAmount",
+          "totalAmount"
+        ]
+      },
+      "BookingRequestDto": {
+        "type": "object",
+        "properties": {
+          "unit": {
+            "type": "string",
+            "description": "Unit MongoDB ID",
+            "example": "60d21b4967d0d8992e610c85"
+          },
+          "checkIn": {
+            "type": "object",
+            "description": "Check-in date",
+            "example": "2026-08-01T00:00:00.000Z"
+          },
+          "checkOut": {
+            "type": "object",
+            "description": "Check-out date",
+            "example": "2026-08-05T00:00:00.000Z"
+          },
+          "adultsCount": {
+            "type": "number",
+            "description": "Number of adults",
+            "example": 2
+          },
+          "kidsCount": {
+            "type": "number",
+            "description": "Number of kids",
+            "example": 1
+          },
+          "notes": {
+            "type": "string",
+            "description": "Additional guest notes",
+            "example": "Late check-in requested"
+          }
+        },
+        "required": [
+          "unit",
+          "checkIn",
+          "checkOut"
+        ]
+      },
+      "GuestReviewDto": {
+        "type": "object",
+        "properties": {
+          "rating": {
+            "type": "number",
+            "description": "Guest rating from 1 to 5",
+            "example": 5,
+            "minimum": 1,
+            "maximum": 5
+          },
+          "comment": {
+            "type": "string",
+            "description": "Guest review comment",
+            "example": "Great stay and very clean unit.",
+            "minLength": 5,
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "rating"
+        ]
+      },
+      "BookingResponseDto": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string",
+            "description": "Booking ID",
+            "example": "60d21b4967d0d8992e610c85"
+          },
+          "unit": {
+            "type": "string",
+            "description": "Unit MongoDB ID",
+            "example": "60d21b4967d0d8992e610c85"
+          },
+          "guest": {
+            "type": "string",
+            "description": "Guest user MongoDB ID",
+            "example": "60d21b4967d0d8992e610c85"
+          },
+          "host": {
+            "type": "string",
+            "description": "Host user MongoDB ID",
+            "example": "60d21b4967d0d8992e610c85"
+          },
+          "checkIn": {
+            "type": "object",
+            "description": "Check-in date",
+            "example": "2026-08-01T00:00:00.000Z"
+          },
+          "checkOut": {
+            "type": "object",
+            "description": "Check-out date",
+            "example": "2026-08-05T00:00:00.000Z"
+          },
+          "adultsCount": {
+            "type": "number",
+            "description": "Number of adults",
+            "example": 2
+          },
+          "kidsCount": {
+            "type": "number",
+            "description": "Number of kids",
+            "example": 1
+          },
+          "notes": {
+            "type": "string",
+            "description": "Guest notes",
+            "example": "Late check-in requested"
+          },
+          "pricePerDay": {
+            "type": "number",
+            "description": "Unit price per day",
+            "example": 1200
+          },
+          "daysCount": {
+            "type": "number",
+            "description": "Number of booked days",
+            "example": 4
+          },
+          "bookingAmount": {
+            "type": "number",
+            "description": "Booking amount before VAT",
+            "example": 4800
+          },
+          "vat": {
+            "type": "number",
+            "description": "VAT rate percentage",
+            "example": 14
+          },
+          "vatAmount": {
+            "type": "number",
+            "description": "VAT amount",
+            "example": 672
+          },
+          "totalAmount": {
+            "type": "number",
+            "description": "Total amount including VAT",
+            "example": 5472
+          },
+          "status": {
+            "type": "string",
+            "description": "Booking status",
+            "enum": [
+              "PENDING",
+              "CONFIRMED",
+              "DECLINED",
+              "CANCELLED",
+              "COMPLETED"
+            ]
+          },
+          "cancellationReason": {
+            "type": "string",
+            "description": "Cancellation reason",
+            "example": "Travel plans changed"
+          },
+          "guestReview": {
+            "description": "Guest review",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GuestReviewDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "_id",
+          "unit",
+          "guest",
+          "host",
+          "checkIn",
+          "checkOut",
+          "pricePerDay",
+          "daysCount",
+          "bookingAmount",
+          "vat",
+          "vatAmount",
+          "totalAmount",
+          "status"
+        ]
+      },
+      "UpdateBookingRequestDto": {
+        "type": "object",
+        "properties": {
+          "checkIn": {
+            "type": "object",
+            "description": "Updated check-in date",
+            "example": "2026-08-02T00:00:00.000Z"
+          },
+          "checkOut": {
+            "type": "object",
+            "description": "Updated check-out date",
+            "example": "2026-08-06T00:00:00.000Z"
+          },
+          "adultsCount": {
+            "type": "number",
+            "description": "Updated number of adults",
+            "example": 2
+          },
+          "kidsCount": {
+            "type": "number",
+            "description": "Updated number of kids",
+            "example": 1
+          },
+          "notes": {
+            "type": "string",
+            "description": "Updated guest notes",
+            "example": "Please confirm parking availability"
+          }
+        }
+      },
+      "CancelBookingByGuestDto": {
+        "type": "object",
+        "properties": {
+          "cancellationReason": {
+            "type": "string",
+            "description": "Guest cancellation reason",
+            "example": "Travel plans changed"
+          }
+        }
+      },
+      "ChangeBookingStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "New booking status",
+            "enum": [
+              "PENDING",
+              "CONFIRMED",
+              "DECLINED",
+              "CANCELLED",
+              "COMPLETED"
+            ],
+            "example": "CONFIRMED"
+          },
+          "cancellationReason": {
+            "type": "string",
+            "description": "Cancellation reason when cancelling a booking",
+            "example": "The requested dates are no longer available"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "UnitFavoriteResponseDto": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string",
+            "description": "Unit favorite ID",
+            "example": "60d21b4967d0d8992e610c85"
+          },
+          "title": {
+            "type": "string",
+            "description": "Unit title",
+            "example": "Modern apartment in Cairo"
+          },
+          "description": {
+            "type": "string",
+            "description": "Unit description",
+            "example": "Comfortable apartment near downtown Cairo."
+          },
+          "costPerDay": {
+            "type": "number",
+            "description": "Cost per day",
+            "example": 1200
+          },
+          "photos": {
+            "description": "Unit photo URLs",
+            "example": [
+              "https://example.com/unit-photo.jpg"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "_id",
+          "title",
+          "description",
+          "costPerDay",
+          "photos"
+        ]
+      },
+      "SendForgetPasswordOtpDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Email address that will receive the forget-password OTP",
+            "example": "user@example.com"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "VerifyForgetPasswordOtpDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Email address that received the forget-password OTP",
+            "example": "user@example.com"
+          },
+          "code": {
+            "type": "string",
+            "description": "Forget-password OTP code",
+            "example": "123456"
+          }
+        },
+        "required": [
+          "email",
+          "code"
+        ]
+      },
+      "ResetPasswordDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Email address for the password reset",
+            "example": "user@example.com"
+          },
+          "newPassword": {
+            "type": "string",
+            "description": "New account password",
+            "example": "newPassword123"
+          },
+          "code": {
+            "type": "string",
+            "description": "Verified reset code",
+            "example": "123456"
+          }
+        },
+        "required": [
+          "email",
+          "newPassword",
+          "code"
+        ]
+      }
+    }
+  }
+}

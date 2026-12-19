@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Airbnb Clone API Reference</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.35.0/swagger-ui.css" />
+    <style>
+      body { margin: 0; background: #fafafa; }
+      .notice { padding: 12px 24px; background: #183047; color: white; font: 14px/1.5 system-ui, sans-serif; }
+      .notice a { color: white; }
+    </style>
+  </head>
+  <body>
+    <div class="notice">
+      API reference · Browse the endpoints and schemas here. To send requests, run the
+      <a href="https://github.com/bahaaosama12/Airbnb-Clone#run-locally">API locally</a>.
+    </div>
+    <div id="swagger-ui"></div>
+    <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.35.0/swagger-ui-bundle.js"></script>
+    <script>
+      SwaggerUIBundle({
+        url: './openapi.json',
+        dom_id: '#swagger-ui',
+        deepLinking: true,
+        supportedSubmitMethods: [],
+        persistAuthorization: false
+      });
+    </script>
+  </body>
+</html>

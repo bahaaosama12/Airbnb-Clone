@@ -2,6 +2,8 @@
 
 A NestJS REST API for an accommodation marketplace. A user can publish a unit, manage its photos, request a stay, save favorites and review a completed booking. The API also maintains location and category data, VAT and minimum listing price settings.
 
+Browse the [public Swagger reference](https://bahaaosama12.github.io/Airbnb-Clone/). It is read-only; run the API locally to send requests.
+
 The API runs locally with MongoDB, MinIO and Mailpit. Swagger is available at [http://localhost:3000/api/docs](http://localhost:3000/api/docs) once the app starts.
 
 ## Stack

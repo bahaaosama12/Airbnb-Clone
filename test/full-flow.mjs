@@ -143,6 +143,13 @@ try {
   const category=oid(await post('/unit-categories',{name:'Test Apartment',icon:'home'},admin));
   await call('PUT','/app-settings',{vatRate:14,minPrice:100},admin);
   await get('/app-settings',admin);
+  if (!host) throw Error('User token is required for settings authorization checks');
+  const settings = await get('/app-settings',host);
+  await call('PUT','/app-settings',{vatRate:20,minPrice:200},host,[403]);
+  await call('PUT','/app-settings',{vatRate:20,minPrice:200},undefined,[401]);
+  const unchanged = await get('/app-settings',host);
+  assert.equal(unchanged.vatRate,settings.vatRate);
+  assert.equal(unchanged.minPrice,settings.minPrice);
   for(const [route,key,value] of [['countries',country,{name:'Updated Country'}],['cities',city,{name:'Updated City'}],['currencies',currency,{name:'Updated Currency'}],['unit-categories',category,{name:'Updated Apartment'}]]) {
     await probe(() => get('/'+route,admin)); await probe(() => get(`/${route}/${key}`,admin)); await probe(() => patch(`/${route}/${key}`,value,admin));
   }

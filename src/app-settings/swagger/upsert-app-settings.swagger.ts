@@ -11,6 +11,8 @@ export function UpsertAppSettingsSwagger() {
     }),
     ApiBody({ type: UpsertAppSettingsDto }),
     ApiResponse({ status: 200, type: AppSettingsResponseDto }),
+    ApiResponse({ status: 401, description: 'Unauthorized' }),
+    ApiResponse({ status: 403, description: 'System admin role required' }),
     ApiResponse({
       status: 400,
       description: 'Bad Request - Validation errors',

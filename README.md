@@ -223,7 +223,7 @@ Swagger has the full DTOs, query parameters and response schemas. The table is a
 | Email verification | `POST /otp/send`, `POST /otp/verify` | Public |
 | Password recovery | `POST /forget-password/send`, `/verify`, `/reset` | Public |
 | Reference data | `/countries`, `/cities`, `/currencies`, `/unit-categories` | Admin writes; authenticated reads |
-| Settings | `GET /app-settings`, `PUT /app-settings` | Authenticated |
+| Settings | `GET /app-settings`, `PUT /app-settings` | Authenticated read, system admin write |
 | Units | `GET /units`, `GET /units/:id`, `POST /units`, `GET /units/me` | Public browsing, user-owned writes |
 | Unit photos | `PATCH /units/:id/photos`, `DELETE /units/:id/photos` | Unit owner |
 | Bookings | `GET /bookings/check-availability`, `POST /bookings`, `GET /bookings/me`, `GET /bookings/:id` | Availability is public; booking access is checked |

@@ -3,6 +3,8 @@ import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { AppSettingsService } from './app-settings.service.js';
 import { UpsertAppSettingsDto } from './dtos/upsert-app-settings.dto.js';
 import { API_TAGS } from '../common/swagger/index.js';
+import { Roles } from '../common/constants/index.js';
+import { Authorize } from '../auth/decorators/roles.decorator.js';
 import { FindAppSettingsSwagger, UpsertAppSettingsSwagger } from './swagger/index.js';
 
 @ApiTags(API_TAGS.APP_SETTINGS)
@@ -13,6 +15,7 @@ export class AppSettingsController {
 
   @UpsertAppSettingsSwagger()
   @Put()
+  @Authorize(Roles.SYSTEM_ADMIN)
   async upsertAppSettings(
     @Body() body: UpsertAppSettingsDto,
   ): Promise<UpsertAppSettingsDto> {

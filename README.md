@@ -1,96 +1,36 @@
-# Airbnb Clone — Backend API
+# Airbnb Clone API
 
-A backend-focused Airbnb-style application built with **NestJS**, **TypeScript**, and a modular configuration foundation. This repository is a learning project focused on building a maintainable API and progressively implementing core accommodation-booking workflows.
+A NestJS backend for an Airbnb-style booking platform. It includes account verification, listing management, availability checks, bookings, favorites, reviews, and administration.
 
-> 🚧 **Work in progress:** Features are being developed incrementally. This README describes the current project setup and planned scope; it does not claim that all listed roadmap items are implemented.
+## Stack
 
-## Tech Stack
+TypeScript, NestJS, MongoDB with Mongoose, JWT, Swagger, Docker Compose, S3-compatible storage, and SMTP.
 
-- **Framework:** NestJS
-- **Language:** TypeScript
-- **Runtime:** Node.js (version specified in `.nvmrc`)
-- **Package manager:** pnpm
-- **Configuration & validation:** `@nestjs/config`, Joi
-- **Testing:** Vitest, Supertest
-- **Code quality:** Prettier, Oxlint
+## Run locally
 
-## Project Goals
+1. Install the Node.js version in `.nvmrc` and pnpm.
+2. Run `pnpm install --frozen-lockfile`.
+3. Configure `.env` using the [local setup guide](docs/local-setup.md).
+4. Run `pnpm docker:up`, then `pnpm start:dev`.
+5. Open [Swagger](http://localhost:3000/api/docs). Mailpit is available at [localhost:8025](http://localhost:8025).
 
-The project is intended to evolve into an API for an accommodation-booking platform, with a focus on backend fundamentals and practical architecture:
+## API flows
 
-- Authentication and account management
-- Property and listing management
-- Availability and booking workflows
-- Validation and error handling
-- Database integration and data modeling
-- Authorization and business rules
+- Register with `POST /otp/send`, `POST /otp/verify`, then `POST /auth/register` using the verified `otpCode`.
+- Sign in with `POST /auth/login`. Use the returned access token for protected routes.
+- Administrators manage countries, cities, currencies, unit categories, and application settings.
+- Users can publish units with photos, request bookings, manage favorites, and review completed bookings.
+- Password recovery uses the `POST /forget-password/send`, `/verify`, and `/reset` endpoints.
 
-These are development goals and will be updated as implementation progresses.
+## Code navigation
 
-## Getting Started
+- [Use cases](docs/use-cases.md) show where request-specific business rules live.
+- [Repositories](docs/repositories.md) show how modules access MongoDB and shared data operations.
+- [Local setup](docs/local-setup.md) lists environment variables and service requirements.
 
-### Prerequisites
+## Integration checks
 
-- Node.js version listed in `.nvmrc`
-- pnpm
+With the local services running, run `pnpm build` and `node test/full-flow.mjs`.
+The check creates a uniquely named temporary database and bucket, exercises the API, and removes its test data afterward. It exits nonzero when a check fails.
 
-### Installation
-
-```bash
-git clone https://github.com/bahaaosama12/Airbnb-Clone.git
-cd Airbnb-Clone
-pnpm install
-```
-
-### Environment Configuration
-
-Create the appropriate environment file for your local setup and provide the required values. Do not commit credentials or secrets.
-
-### Run the Application
-
-```bash
-# Start normally
-pnpm start
-
-# Watch mode
-pnpm start:dev
-
-# Production build
-pnpm build
-pnpm start:prod
-```
-
-## Quality Checks
-
-```bash
-# Unit tests
-pnpm test
-
-# End-to-end tests
-pnpm test:e2e
-
-# Coverage
-pnpm test:cov
-
-# Lint
-pnpm lint
-```
-
-## Repository Structure
-
-The project follows NestJS conventions and is organized around modules, shared configuration, controllers, services, and supporting components as implementation evolves.
-
-## Roadmap
-
-- [ ] Complete configuration and environment validation
-- [ ] Establish database integration and data models
-- [ ] Implement authentication and authorization
-- [ ] Build property/listing management
-- [ ] Implement booking and availability business rules
-- [ ] Expand automated tests and API documentation
-
-## Author
-
-**Bahaa Osama**
-
-- GitHub: [@bahaaosama12](https://github.com/bahaaosama12)
+The current checks identify failures in single-record reference lookups, refresh-token reuse, omitted booking notes, and concurrent booking requests. Review these before deployment.

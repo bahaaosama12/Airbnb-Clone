@@ -12,4 +12,5 @@ export enum ModelNames {
   UNIT_REVIEWS = 'unit-reviews',
   UNIT_FAVORITES = 'unit-favorites',
   OTP = 'otp',
+  FORGET_PASSWORD = 'forget-password',
 }

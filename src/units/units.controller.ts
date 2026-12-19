@@ -12,6 +12,7 @@ import {
   UploadedFiles,
   UseInterceptors,
 } from '@nestjs/common';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { UnitsService } from './units.service.js';
 import { CreateUnitDto } from './dtos/create-unit.dto.js';
 import {
@@ -33,7 +34,22 @@ import { MulterFile } from '../files-upload/types/multer-file.type.js';
 import { DeleteUnitPhotosDto } from './dtos/delete-unit-photos.dto.js';
 import { UnitReviewsDto } from './dtos/unit-reviews.dto.js';
 import { PaginationDto } from '../common/data-access/dto/pagination.dto.js';
+import { API_TAGS } from '../common/swagger/index.js';
+import {
+  ActivateUnitSwagger,
+  CreateUnitSwagger,
+  DeactivateUnitSwagger,
+  DeleteUnitPhotosSwagger,
+  DeleteUnitSwagger,
+  FindAllUnitsByUserSwagger,
+  FindAllUnitsSwagger,
+  FindUnitByIdSwagger,
+  FindUnitReviewsSwagger,
+  UpdateUnitPhotosSwagger,
+  UpdateUnitSwagger,
+} from './swagger/index.js';
 
+@ApiTags(API_TAGS.UNITS)
 @Controller('units')
 export class UnitsController {
   constructor(
@@ -41,6 +57,8 @@ export class UnitsController {
     private readonly filesUploadService: FilesUploadService,
   ) {}
 
+  @ApiBearerAuth()
+  @CreateUnitSwagger()
   @Authorize(Roles.USER)
   @Post()
   @UseInterceptors(FilesInterceptor('photos', MaxFileCount.UNITS_IMAGES))
@@ -55,6 +73,8 @@ export class UnitsController {
     return await this.unitsService.create(body, principal.user);
   }
 
+  @ApiBearerAuth()
+  @UpdateUnitSwagger()
   @Authorize(Roles.USER)
   @Patch('/:id')
   async update(
@@ -65,6 +85,7 @@ export class UnitsController {
     return this.unitsService.update(id, body, principal.user);
   }
 
+  @FindAllUnitsSwagger()
   @Public()
   @Get()
   async findAll(
@@ -73,6 +94,8 @@ export class UnitsController {
     return this.unitsService.findAll(query);
   }
 
+  @ApiBearerAuth()
+  @FindAllUnitsByUserSwagger()
   @Authorize(Roles.USER)
   @Get('/me')
   async findAllByUser(
@@ -82,12 +105,15 @@ export class UnitsController {
     return this.unitsService.findAllByUser(query, principal.user);
   }
 
+  @FindUnitByIdSwagger()
   @Public()
   @Get('/:id')
   async findById(@Param('id') id: string): Promise<UnitResponseDto> {
     return this.unitsService.findById(id);
   }
 
+  @ApiBearerAuth()
+  @DeleteUnitSwagger()
   @Authorize(Roles.USER)
   @Delete('/:id')
   @HttpCode(HttpStatus.NO_CONTENT)
@@ -98,6 +124,8 @@ export class UnitsController {
     return this.unitsService.softDelete(id, principal.user);
   }
 
+  @ApiBearerAuth()
+  @ActivateUnitSwagger()
   @Authorize(Roles.USER)
   @Patch('/:id/activate')
   async activate(
@@ -107,6 +135,8 @@ export class UnitsController {
     return this.unitsService.activate(id, principal.user);
   }
 
+  @ApiBearerAuth()
+  @DeactivateUnitSwagger()
   @Authorize(Roles.USER)
   @Patch('/:id/deactivate')
   async deactivate(
@@ -116,6 +146,8 @@ export class UnitsController {
     return this.unitsService.deactivate(id, principal.user);
   }
 
+  @ApiBearerAuth()
+  @DeleteUnitPhotosSwagger()
   @Authorize(Roles.USER)
   @Delete('/:id/photos')
   async deletePhotos(
@@ -126,6 +158,8 @@ export class UnitsController {
     return this.unitsService.deleteUnitPhotos(id, principal.user, body);
   }
 
+  @ApiBearerAuth()
+  @UpdateUnitPhotosSwagger()
   @Authorize(Roles.USER)
   @Patch('/:id/photos')
   @UseInterceptors(FilesInterceptor('photos', MaxFileCount.UNITS_IMAGES))
@@ -140,6 +174,7 @@ export class UnitsController {
     return this.unitsService.updateUnitPhotos(id, principal.user, photos);
   }
 
+  @FindUnitReviewsSwagger()
   @Public()
   @Get('/:id/reviews')
   async findUnitReviews(

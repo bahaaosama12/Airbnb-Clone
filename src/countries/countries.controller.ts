@@ -10,7 +10,7 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { CountriesService } from './countries.service.js';
 import { CountryResponseDto } from './dtos/country-response.dto.js';
 import { CreateCountryDto } from './dtos/create-country.dto.js';
@@ -30,6 +30,7 @@ import { Roles } from '../common/constants/index.js';
 import { Authorize } from '../auth/decorators/roles.decorator.js';
 
 @ApiTags(API_TAGS.COUNTRIES)
+@ApiBearerAuth()
 @Controller('countries')
 export class CountriesController {
   constructor(private readonly countriesService: CountriesService) {}

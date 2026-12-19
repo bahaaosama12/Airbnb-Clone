@@ -5,7 +5,6 @@ import {  UserSchema } from './schemas/user.schema.js';
 import { CreateUserUseCase } from './use-cases/create-user.usecase.js';
 import { ModelNames } from '../common/data-access/index.js';
 import { UserRepository } from './repository/user.repository.js';
-import { UsersController } from './users.controller.js';
 
 import { UpdateUserRawUsecase } from './use-cases/update-user-raw.usecase.js';
 @Module({
@@ -14,6 +13,6 @@ import { UpdateUserRawUsecase } from './use-cases/update-user-raw.usecase.js';
   ],
   providers: [UsersService, CreateUserUseCase, UserRepository, UpdateUserRawUsecase],
   exports: [UsersService],
-  controllers: [UsersController],
+  controllers: [],
 })
 export class UsersModule {}

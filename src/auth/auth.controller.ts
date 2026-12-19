@@ -3,7 +3,7 @@ import { AuthService} from './auth.service.js';
 import { RegisterDto } from './dtos/register.dto.js';
 import { LoginDto } from './dtos/login.dto.js';
 import { RefreshTokenDto } from './dtos/refresh.dto.js';
-import {  ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { SignupSwagger } from './swagger/register.swagger.js';
 import { API_TAGS } from '../common/swagger/constant.js';
 import { LoginSwagger } from './swagger/login.swagger.js';
@@ -28,14 +28,6 @@ export class AuthController {
     return this.authService.register(body);
   }
   @Public()
-  @Public()
-  @Public()
-  @Public()
-  @Public()
-  @Public()
-  @Public()
-  @Public()
-  @Public()
   @LoginSwagger()
   @Post('login')
   login(@Body() body: LoginDto): Promise<AuthResponseDto> {
@@ -49,6 +41,7 @@ export class AuthController {
     return this.authService.refreshToken(body);
   }
 
+  @ApiBearerAuth()
   @Get('me')
   getMe(@CurrentAccount() principal: Principal) {
     return principal;

@@ -10,7 +10,7 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { UnitCategoriesService } from './unit-categories.service.js';
 import { UnitCategoryResponseDto } from './dtos/unit-category-response.dto.js';
 import { CreateUnitCategoryDto } from './dtos/create-unit-category.dto.js';
@@ -30,6 +30,7 @@ import { Authorize } from '../auth/decorators/roles.decorator.js';
 import { Roles } from '../common/constants/index.js';
 
 @ApiTags(API_TAGS.UNIT_CATEGORIES)
+@ApiBearerAuth()
 @Controller('unit-categories')
 export class UnitCategoriesController {
   constructor(private readonly unitCategoriesService: UnitCategoriesService) {}

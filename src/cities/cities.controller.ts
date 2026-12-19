@@ -10,7 +10,7 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { CitiesService } from './cities.service.js';
 import { CreateCityDto } from './dtos/create-city.dto.js';
 import { CityResponseDto } from './dtos/city-response.dto.js';
@@ -29,6 +29,7 @@ import { Roles } from '../common/constants/index.js';
 import { Authorize } from '../auth/decorators/roles.decorator.js';
 
 @ApiTags(API_TAGS.CITIES)
+@ApiBearerAuth()
 @Controller('cities')
 export class CitiesController {
   constructor(private readonly citiesService: CitiesService) {}

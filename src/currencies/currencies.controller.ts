@@ -10,7 +10,7 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { CurrenciesService } from './currencies.service.js';
 import { CurrencyResponseDto } from './dtos/currency-response.dto.js';
 import { CreateCurrencyDto } from './dtos/create-currency.dto.js';
@@ -30,6 +30,7 @@ import { Authorize } from '../auth/decorators/roles.decorator.js';
 import { Roles } from '../common/constants/index.js';
 
 @ApiTags(API_TAGS.CURRENCIES)
+@ApiBearerAuth()
 @Controller('currencies')
 export class CurrenciesController {
   constructor(private readonly currenciesService: CurrenciesService) {}

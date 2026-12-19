@@ -11,17 +11,19 @@ import { ConfigService } from '@nestjs/config';
 @Injectable()
 export class NodemailerEmailAdapter implements EmailAdapterInterface {
   private readonly transporter: nodemailer.Transporter;
+  private readonly from: string;
 
   constructor(
     private readonly configService: ConfigService<EnvironmentInterface>,
   ) {
     const smtp = this.configService.getOrThrow<ISmtp>('smtp');
+    this.from = smtp.from;
     this.transporter = nodemailer.createTransport(smtp);
   }
 
   async sendEmail(dto: SendEmailDto): Promise<void> {
     await this.transporter.sendMail({
-      from: 'support@airbnb.com',
+      from: this.from,
       to: dto.to,
       subject: dto.subject,
       text: dto.text,

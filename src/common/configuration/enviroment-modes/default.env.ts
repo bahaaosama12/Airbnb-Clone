@@ -15,6 +15,7 @@ export const defaultEnv = (): EnvironmentInterface => ({
     endpoint: process.env.MINIO_S3_ENDPOINT || '',
   },
   smtp: {
+    from: process.env.SMTP_FROM as string,
     host: process.env.SMTP_HOST as string,
     port: Number(process.env.SMTP_PORT),
     secure: process.env.SMTP_SECURE === 'true',

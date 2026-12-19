@@ -19,6 +19,7 @@ export const envSchema = Joi.object({
   SMTP_HOST: Joi.string().required(),
   SMTP_PORT: Joi.number().port().required(),
   SMTP_SECURE: Joi.boolean().required(),
+  SMTP_FROM: Joi.string().email().required(),
   SMTP_AUTH_EMAIL: Joi.string().allow('').default(''),
   SMTP_AUTH_PASS: Joi.string().allow('').default(''),
 });

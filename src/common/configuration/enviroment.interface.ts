@@ -17,6 +17,7 @@ export interface ISystemAdmin {
 }
 
 export interface ISmtp {
+  from: string;
   host: string;
   port: number;
   secure: boolean;

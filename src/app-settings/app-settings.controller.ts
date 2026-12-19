@@ -1,11 +1,16 @@
 import { Body, Controller, Get, Put } from '@nestjs/common';
+import { ApiTags } from '@nestjs/swagger';
 import { AppSettingsService } from './app-settings.service.js';
 import { UpsertAppSettingsDto } from './dtos/upsert-app-settings.dto.js';
+import { API_TAGS } from '../common/swagger/index.js';
+import { FindAppSettingsSwagger, UpsertAppSettingsSwagger } from './swagger/index.js';
 
+@ApiTags(API_TAGS.APP_SETTINGS)
 @Controller('app-settings')
 export class AppSettingsController {
   constructor(private readonly appSettingsService: AppSettingsService) {}
 
+  @UpsertAppSettingsSwagger()
   @Put()
   async upsertAppSettings(
     @Body() body: UpsertAppSettingsDto,
@@ -13,6 +18,7 @@ export class AppSettingsController {
     return this.appSettingsService.upsert(body);
   }
 
+  @FindAppSettingsSwagger()
   @Get()
   async findAppSettings(): Promise<UpsertAppSettingsDto> {
     return this.appSettingsService.find();

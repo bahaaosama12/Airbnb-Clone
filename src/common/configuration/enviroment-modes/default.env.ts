@@ -7,6 +7,13 @@ export const defaultEnv = (): EnvironmentInterface => ({
   jwtSecret: process.env.JWT_SECRET as string,
   accessTokenExpireIn: process.env.ACCESS_TOKEN_EXPIRE_IN as string,
   refreshTokenExpireIn: process.env.REFRESH_TOKEN_EXPIRE_IN as string,
+  awsS3: {
+    bucketName: process.env.AWS_S3_BUCKET_NAME as string,
+    region: process.env.AWS_S3_REGION as string,
+    accessKeyId: process.env.AWS_S3_ACCESS_KEY_ID as string,
+    secretAccessKey: process.env.AWS_S3_SECRET_ACCESS_KEY as string,
+    endpoint: process.env.MINIO_S3_ENDPOINT || '',
+  },
   systemAdmin: {
     name: process.env.SYSTEM_ADMIN_NAME as string,
     email: process.env.SYSTEM_ADMIN_EMAIL as string,

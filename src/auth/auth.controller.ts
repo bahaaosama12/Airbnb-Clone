@@ -29,6 +29,7 @@ export class AuthController {
   }
   @Public()
   @Public()
+  @Public()
   @LoginSwagger()
   @Post('login')
   login(@Body() body: LoginDto): Promise<AuthResponseDto> {

@@ -6,6 +6,7 @@ export interface EnvironmentInterface {
   accessTokenExpireIn: string;
   refreshTokenExpireIn: string;
   systemAdmin: ISystemAdmin;
+  awsS3: { bucketName: string; region: string; accessKeyId: string; secretAccessKey: string; endpoint: string };
 }
 
 export interface ISystemAdmin {

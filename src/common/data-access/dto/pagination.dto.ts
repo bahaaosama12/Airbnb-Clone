@@ -6,11 +6,18 @@ export class PaginationDto {
   @IsOptional()
   page?: number;
 
-  @ApiPropertyOptional({ description: 'Number of items per page', example: 10, minimum: 1 })
+  @ApiPropertyOptional({
+    description: 'Number of items per page',
+    example: 10,
+    minimum: 1,
+  })
   @IsOptional()
   limit?: number;
 
-  @ApiPropertyOptional({ description: 'Ignore pagination limit and return all results', example: false })
+  @ApiPropertyOptional({
+    description: 'Ignore pagination limit and return all results',
+    example: false,
+  })
   @IsOptional()
   ignoreLimit?: boolean;
 }

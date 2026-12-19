@@ -9,6 +9,9 @@ import { UpdateCountryUsecase } from './use-cases/update-country.usecase.js';
 import { UpdateCountryDto } from './dtos/update-country.dto.js';
 import { FindAllDto } from './dtos/find-all.dto.js';
 import { PaginatedResult } from '../common/data-access/index.js';
+import { QueryFilter } from 'mongoose';
+import { Country } from './schema/country.schema.js';
+import { FindOneUsecase } from './use-cases/find-one.usecase.js';
 
 @Injectable()
 export class CountriesService {
@@ -18,6 +21,7 @@ export class CountriesService {
     private readonly findAllCountriesUsecase: FindAllCountriesUsecase,
     private readonly softDeleteCountryUsecase: SoftDeleteCountryUsecase,
     private readonly updateCountryUsecase: UpdateCountryUsecase,
+    private readonly findOneUsecase: FindOneUsecase,
   ) {}
 
   async create(body: CreateCountryDto): Promise<CountryResponseDto> {
@@ -39,5 +43,9 @@ export class CountriesService {
     body: UpdateCountryDto,
   ): Promise<CountryResponseDto> {
     return this.updateCountryUsecase.execute(id, body);
+  }
+
+  async findOne(query: QueryFilter<Country>): Promise<CountryResponseDto> {
+    return this.findOneUsecase.execute(query);
   }
 }

@@ -10,6 +10,7 @@ import { SoftDeleteCountryUsecase } from './use-cases/soft-delete-country.usecas
 import { UpdateCountryUsecase } from './use-cases/update-country.usecase.js';
 import { ModelNames } from '../common/data-access/index.js';
 import { CountryRepository } from './repository/country.repository.js';
+import { FindOneUsecase } from './use-cases/find-one.usecase.js';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { CountryRepository } from './repository/country.repository.js';
     FindAllCountriesUsecase,
     SoftDeleteCountryUsecase,
     UpdateCountryUsecase,
+    FindOneUsecase,
     CountryRepository,
   ],
   exports : [

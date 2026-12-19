@@ -11,4 +11,9 @@ export const envSchema = Joi.object({
   SYSTEM_ADMIN_NAME: Joi.string().required(),
   SYSTEM_ADMIN_EMAIL: Joi.string().email().required(),
   SYSTEM_ADMIN_PASSWORD: Joi.string().required(),
+  AWS_S3_BUCKET_NAME: Joi.string().required(),
+  AWS_S3_REGION: Joi.string().required(),
+  AWS_S3_ACCESS_KEY_ID: Joi.string().required(),
+  AWS_S3_SECRET_ACCESS_KEY: Joi.string().required(),
+  MINIO_S3_ENDPOINT: Joi.string().allow('').default(''),
 });

@@ -9,6 +9,9 @@ import { UpdateUnitCategoryUsecase } from './use-cases/update-unit-category.usec
 import { UpdateUnitCategoryDto } from './dtos/update-unit-category.dto.js';
 import { FindAllDto } from './dtos/find-all.dto.js';
 import { PaginatedResult } from '../common/data-access/index.js';
+import { QueryFilter } from 'mongoose';
+import { UnitCategories } from './schema/unit-categories.schema.js';
+import { FindOneUsecase } from './use-cases/find-one.usecase.js';
 
 @Injectable()
 export class UnitCategoriesService {
@@ -18,6 +21,7 @@ export class UnitCategoriesService {
     private readonly findAllUnitCategoriesUsecase: FindAllUnitCategoriesUsecase,
     private readonly softDeleteUnitCategoryUsecase: SoftDeleteUnitCategoryUsecase,
     private readonly updateUnitCategoryUsecase: UpdateUnitCategoryUsecase,
+    private readonly findOneUsecase: FindOneUsecase,
   ) {}
 
   async create(body: CreateUnitCategoryDto): Promise<UnitCategoryResponseDto> {
@@ -43,5 +47,11 @@ export class UnitCategoriesService {
     body: UpdateUnitCategoryDto,
   ): Promise<UnitCategoryResponseDto> {
     return this.updateUnitCategoryUsecase.execute(id, body);
+  }
+
+  async findOne(
+    query: QueryFilter<UnitCategories>,
+  ): Promise<UnitCategoryResponseDto> {
+    return this.findOneUsecase.execute(query);
   }
 }

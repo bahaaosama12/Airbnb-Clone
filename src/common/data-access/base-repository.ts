@@ -82,7 +82,7 @@ export class BaseRepository<T> {
     return document;
   }
 
-  async findById(id: string | number, options: QueryOptions = {}) {
+  async findById(id: string | number, options: QueryOptions = { lean: true }) {
     const document = await this.model.findById(id, undefined, options);
 
     return document;

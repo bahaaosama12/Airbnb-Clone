@@ -9,6 +9,9 @@ import { SoftDeleteCityUsecase } from './usecases/soft-delete-city.usecase.js';
 import { UpdateCityUsecase } from './usecases/update-city.usecase.js';
 import { FindCityByIdUsecase } from './usecases/find-city-by-id.usecase.js';
 import { UpdateCityDto } from './dtos/update-city.dto.js';
+import { QueryFilter } from 'mongoose';
+import { City } from './schema/city.schema.js';
+import { FindOneUsecase } from './use-cases/find-one.usecase.js';
 
 
 @Injectable()
@@ -19,6 +22,7 @@ export class CitiesService {
     private readonly deleteCityUsecase: SoftDeleteCityUsecase,
     private readonly updateCityUsecase: UpdateCityUsecase,
     private readonly findCityByIdUsecase: FindCityByIdUsecase,
+    private readonly findOneUsecase: FindOneUsecase,
   ) {}
 
   async createCity(body: CreateCityDto): Promise<CityResponseDto> {
@@ -44,5 +48,9 @@ export class CitiesService {
 
   async deleteCity(cityId: string): Promise<void> {
     return this.deleteCityUsecase.execute(cityId);
+  }
+
+  async findOne(query: QueryFilter<City>): Promise<CityResponseDto> {
+    return this.findOneUsecase.execute(query);
   }
 }

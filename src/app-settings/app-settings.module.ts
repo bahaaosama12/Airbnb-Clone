@@ -24,5 +24,6 @@ import { FindAppSettingsUseCase } from './usecases/find-app-settings.usecase.js'
     FindAppSettingsUseCase,
   ],
   controllers: [AppSettingsController],
+  exports: [AppSettingsService],
 })
 export class AppSettingsModule {}

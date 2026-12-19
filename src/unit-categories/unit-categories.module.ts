@@ -10,6 +10,7 @@ import { SoftDeleteUnitCategoryUsecase } from './use-cases/soft-delete-unit-cate
 import { UpdateUnitCategoryUsecase } from './use-cases/update-unit-category.usecase.js';
 import { ModelNames } from '../common/data-access/index.js';
 import { UnitCategoriesRepository } from './repository/unit-categories.repository.js';
+import { FindOneUsecase } from './use-cases/find-one.usecase.js';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { UnitCategoriesRepository } from './repository/unit-categories.repositor
     FindAllUnitCategoriesUsecase,
     SoftDeleteUnitCategoryUsecase,
     UpdateUnitCategoryUsecase,
+    FindOneUsecase,
     UnitCategoriesRepository,
   ],
   exports: [UnitCategoriesService],

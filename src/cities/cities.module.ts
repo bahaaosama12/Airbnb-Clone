@@ -11,6 +11,7 @@ import { CityRepository } from './repository/city.repository.js';
 import { SoftDeleteCityUsecase } from './usecases/soft-delete-city.usecase.js';
 import { UpdateCityUsecase } from './usecases/update-city.usecase.js';
 import { FindCityByIdUsecase } from './usecases/find-city-by-id.usecase.js';
+import { FindOneUsecase } from './use-cases/find-one.usecase.js';
 @Module({
   imports: [
     MongooseModule.forFeature([
@@ -26,7 +27,9 @@ import { FindCityByIdUsecase } from './usecases/find-city-by-id.usecase.js';
     SoftDeleteCityUsecase,
     UpdateCityUsecase,
     FindCityByIdUsecase,
+    FindOneUsecase,
   ],
   controllers: [CitiesController],
+  exports: [CitiesService],
 })
 export class CitiesModule {}

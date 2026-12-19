@@ -9,6 +9,8 @@ import { CurrenciesModule } from './currencies/currencies.module.js';
 import { UnitCategoriesModule } from './unit-categories/unit-categories.module.js';
 import { AppSettingsModule } from './app-settings/app-settings.module.js';
 import { SystemAdminsModule } from './system-admins/system-admins.module.js';
+import { UnitsModule } from './units/units.module.js';
+import { FilesUploadModule } from './files-upload/files-upload.module.js';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from './auth/guards/roles.guard.js';
 import { TransformResponseInterceptor } from './common/interceptors/transform-response.interceptor.js';
@@ -24,6 +26,8 @@ import { TransformResponseInterceptor } from './common/interceptors/transform-re
     UnitCategoriesModule,
     AppSettingsModule,
     SystemAdminsModule,
+    UnitsModule,
+    FilesUploadModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: JwtAuthGuard },

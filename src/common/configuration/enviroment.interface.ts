@@ -6,6 +6,7 @@ export interface EnvironmentInterface {
   accessTokenExpireIn: string;
   refreshTokenExpireIn: string;
   systemAdmin: ISystemAdmin;
+  smtp: ISmtp;
   awsS3: { bucketName: string; region: string; accessKeyId: string; secretAccessKey: string; endpoint: string };
 }
 
@@ -13,4 +14,11 @@ export interface ISystemAdmin {
   name: string;
   email: string;
   password: string;
+}
+
+export interface ISmtp {
+  host: string;
+  port: number;
+  secure: boolean;
+  auth?: { user: string; pass: string };
 }

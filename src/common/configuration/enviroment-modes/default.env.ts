@@ -14,6 +14,13 @@ export const defaultEnv = (): EnvironmentInterface => ({
     secretAccessKey: process.env.AWS_S3_SECRET_ACCESS_KEY as string,
     endpoint: process.env.MINIO_S3_ENDPOINT || '',
   },
+  smtp: {
+    host: process.env.SMTP_HOST as string,
+    port: Number(process.env.SMTP_PORT),
+    secure: process.env.SMTP_SECURE === 'true',
+    auth: process.env.SMTP_AUTH_EMAIL && process.env.SMTP_AUTH_PASS
+      ? { user: process.env.SMTP_AUTH_EMAIL, pass: process.env.SMTP_AUTH_PASS } : undefined,
+  },
   systemAdmin: {
     name: process.env.SYSTEM_ADMIN_NAME as string,
     email: process.env.SYSTEM_ADMIN_EMAIL as string,

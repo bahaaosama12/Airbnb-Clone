@@ -16,4 +16,9 @@ export const envSchema = Joi.object({
   AWS_S3_ACCESS_KEY_ID: Joi.string().required(),
   AWS_S3_SECRET_ACCESS_KEY: Joi.string().required(),
   MINIO_S3_ENDPOINT: Joi.string().allow('').default(''),
+  SMTP_HOST: Joi.string().required(),
+  SMTP_PORT: Joi.number().port().required(),
+  SMTP_SECURE: Joi.boolean().required(),
+  SMTP_AUTH_EMAIL: Joi.string().allow('').default(''),
+  SMTP_AUTH_PASS: Joi.string().allow('').default(''),
 });

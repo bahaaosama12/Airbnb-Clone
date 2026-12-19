@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { ClientSession } from 'mongoose';
 import { CheckAvailabilityDto } from '../dtos/check-availability.dto.js';
 import dayjs from 'dayjs';
 import { BadRequestException } from '../../common/errors-handling/custom-exceptions/bad-request.exception.js';
@@ -13,10 +14,19 @@ export class BookingValidationUseCase {
     private readonly unitsService: UnitsService,
     private readonly bookingRepository: BookingRepository,
   ) {}
-  async execute(body: CheckAvailabilityDto | BookingRequestDto): Promise<void> {
+  async execute(
+    body: CheckAvailabilityDto | BookingRequestDto,
+    session?: ClientSession,
+  ): Promise<void> {
     this.validateDateRange(body.checkIn, body.checkOut);
     await this.validateCapacity(body?.adultsCount, body?.kidsCount, body.unit);
-    await this.validateUnitAvailability(body.unit, body.checkIn, body.checkOut);
+    await this.validateUnitAvailability(
+      body.unit,
+      body.checkIn,
+      body.checkOut,
+      undefined,
+      session,
+    );
   }
 
   async validateUnitAvailability(
@@ -24,14 +34,18 @@ export class BookingValidationUseCase {
     checkIn: number | Date,
     checkOut: number | Date,
     bookingId?: string,
+    session?: ClientSession,
   ) {
-    const overlappingBookings = await this.bookingRepository.find({
-      unit: unit,
-      status: { $in: [BookingStatus.PENDING, BookingStatus.CONFIRMED] },
-      checkIn: { $lte: checkOut },
-      checkOut: { $gte: checkIn },
-      _id: { $ne: bookingId },
-    });
+    const overlappingBookings = await this.bookingRepository.find(
+      {
+        unit: unit,
+        status: { $in: [BookingStatus.PENDING, BookingStatus.CONFIRMED] },
+        checkIn: { $lte: checkOut },
+        checkOut: { $gte: checkIn },
+        ...(bookingId ? { _id: { $ne: bookingId } } : {}),
+      },
+      { session },
+    );
 
     if (overlappingBookings.length > 0)
       throw new BadRequestException(

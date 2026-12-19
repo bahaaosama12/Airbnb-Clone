@@ -3,7 +3,6 @@ import { LoginDto } from '../dtos/login.dto.js';
 import { BadRequestException } from '../../common/errors-handling/custom-exceptions/bad-request.exception.js';
 import * as bcrypt from 'bcryptjs';
 import { generateTokensUsecase } from './generate-tokens.usecase.js';
-import { I18nService } from 'nestjs-i18n';
 import { UsersService } from '../../users/users.service.js';
 import { AuthResponseDto } from '../dtos/auth-response.dto.js';
 import { plainToInstance } from 'class-transformer';
@@ -15,7 +14,6 @@ export class LoginAsUserUsecase {
   constructor(
     private readonly usersService: UsersService,
     private readonly generateTokensUsecase: generateTokensUsecase,
-    private readonly i18nService: I18nService,
   ) {}
 
   async execute(body: LoginDto): Promise<AuthResponseDto> {
@@ -24,7 +22,7 @@ export class LoginAsUserUsecase {
     const user = await this.usersService.findOne({ email: body.email });
     if (!user)
       throw new BadRequestException(
-        this.i18nService.translate('auth.INVALID_CREDENTIALS'),
+        'Invalid credentials',
       );
 
     // compare password
@@ -35,7 +33,7 @@ export class LoginAsUserUsecase {
 
     if (!isPasswordMatched)
       throw new BadRequestException(
-        this.i18nService.translate('auth.INVALID_CREDENTIALS'),
+        'Invalid credentials',
       );
 
     // generate tokens

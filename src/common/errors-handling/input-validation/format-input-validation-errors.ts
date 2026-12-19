@@ -3,40 +3,38 @@ import { ErrorResponseInterface } from '../error-response.interface.js';
 import { I18nContext, I18nService } from 'nestjs-i18n';
 import { ArgumentsHost } from '@nestjs/common';
 
-
 export function formatInputValidationErrors(
   errors: ValidationError[],
   i18n: I18nService,
   host: ArgumentsHost,
 ): ErrorResponseInterface[] {
   const lang = I18nContext.current(host)?.lang || 'en';
-
-  return errors
-    .map((error: ValidationError) => {
-      const constraints = error.constraints ?? {};
-      const messages: string[] = Object.values(constraints);
-
-      return messages.map((message: string): ErrorResponseInterface => {
-        // Parse translation key from format: "key|{args}" or just "key"
-        const [translationKey, argsJson] = message.split('|');
-        let translatedMessage: string;
-
-        try {
-          const args = argsJson ? JSON.parse(argsJson) : {};
-          translatedMessage = i18n.translate(translationKey, {
-            lang,
-            args,
-          }) as string;
-        } catch (e) {
-          // If translation fails, use the original message
-          translatedMessage = message;
-        }
-
+  const format = (
+    error: ValidationError,
+    parent = '',
+  ): ErrorResponseInterface[] => {
+    const field = parent ? parent + '.' + error.property : error.property;
+    const messages = Object.entries(error.constraints || {}).map(
+      ([constraint, message]) => {
+        const key = 'validation.' + constraint;
+        const value = message.match(/-?\d+(?:\.\d+)?(?=\D*$)/)?.[0] || '';
+        const translated = i18n.translate(key, {
+          lang,
+          args: { property: field, value },
+        });
         return {
-          field: error.property,
-          message: translatedMessage,
+          field,
+          message:
+            typeof translated === 'string' && translated !== key
+              ? translated
+              : message,
         };
-      });
-    })
-    .flat();
+      },
+    );
+    return [
+      ...messages,
+      ...(error.children || []).flatMap((child) => format(child, field)),
+    ];
+  };
+  return errors.flatMap((error) => format(error));
 }

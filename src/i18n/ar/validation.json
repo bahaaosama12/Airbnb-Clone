@@ -1,3 +1,15 @@
 {
-  "EMAIL_NOT_FORMATTED": "الايميل غير صحيح"
+  "isNotEmpty": "الحقل {property} مطلوب",
+  "isString": "يجب أن يكون {property} نصًا",
+  "isEmail": "يجب أن يكون {property} بريدًا إلكترونيًا صالحًا",
+  "isMongoId": "يجب أن يكون {property} معرّفًا صالحًا",
+  "isEnum": "قيمة {property} غير مسموح بها",
+  "isArray": "يجب أن يكون {property} قائمة",
+  "arrayNotEmpty": "يجب ألا تكون قائمة {property} فارغة",
+  "min": "يجب ألا تقل قيمة {property} عن {value}",
+  "max": "يجب ألا تزيد قيمة {property} عن {value}",
+  "minLength": "يجب ألا يقل طول {property} عن {value}",
+  "maxLength": "يجب ألا يزيد طول {property} عن {value}",
+  "matches": "تنسيق {property} غير صالح",
+  "whitelistValidation": "الحقل {property} غير مسموح به"
 }

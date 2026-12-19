@@ -1,4 +1,5 @@
 import { createRequire } from 'node:module';
+import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
@@ -89,6 +90,23 @@ try {
   child.stdout.resume(); child.stderr.resume();
   for(let i=0;i<150;i++) { if(child.exitCode!==null) throw Error('Test application exited during startup'); try {const r=await fetch(base+'/api/docs-json',{signal:AbortSignal.timeout(1000)});if(r.ok){spec=await r.json();break;}}catch{} await sleep(300); }
   if(!spec) throw Error('Test application did not become ready');
+  for (const [lang, expected] of [['ar', 'بيانات تسجيل الدخول غير صحيحة'], ['en', 'Invalid credentials']]) {
+    const response = await fetch(base + '/auth/login?lang=' + lang, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: adminEmail, password: 'incorrect', role: 'admin' }),
+    });
+    const body = await response.json();
+    assert.equal(response.status, 400);
+    assert.equal(body.error[0].message, expected);
+    const validation = await fetch(base + '/auth/login', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-lang': lang },
+      body: JSON.stringify({ email: 'invalid', role: 'user' }),
+    });
+    const errors = (await validation.json()).error;
+    assert.equal(validation.status, 400);
+    assert.ok(errors.some(e => e.field === 'email' && e.message.includes(lang === 'ar' ? 'بريدًا' : 'email')));
+    log('PASS', 'Error and validation translation: ' + lang);
+  }
   const admin=(await post('/auth/login',{email:adminEmail,password,role:'admin'})).accessToken;
   await get('/auth/me',admin);
   await call('GET','/auth/me',undefined,undefined,[401]);
@@ -100,6 +118,14 @@ try {
     await sleep(1200);
     const refreshed=await post('/auth/refresh-token',{refreshToken:logged.refreshToken}); host=refreshed.accessToken;
     await probe(() => call('POST','/auth/refresh-token',{refreshToken:logged.refreshToken},undefined,[403]));
+    const rotations = await Promise.all([1, 2].map(() => fetch(base + '/auth/refresh-token', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refreshToken: refreshed.refreshToken }),
+    })));
+    const rotationStatuses = rotations.map(r => r.status).sort((a, b) => a - b);
+    await Promise.all(rotations.map(r => r.text()));
+    assert.deepEqual(rotationStatuses, [201, 403]);
+    log('PASS', 'Concurrent refresh rotation');
     await get('/auth/me',host);
     await call('POST','/countries',{name:'Forbidden'},host,[403]);
   }
@@ -148,7 +174,7 @@ try {
     const raceBody={...bookingBody,notes:'Concurrent test',checkIn:new Date(start.getTime()+40*86400000).toISOString(),checkOut:new Date(end.getTime()+40*86400000).toISOString()};
     const race=await Promise.all([1,2].map(() => fetch(base+'/bookings',{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${guest}`},body:JSON.stringify(raceBody)})));
     const statuses=race.map(r=>r.status); await Promise.all(race.map(r=>r.text()));
-    if(statuses.filter(s=>s===201).length>1) {failures++;log('FAIL',`Concurrent booking accepted twice (${statuses.join(',')})`);}
+    if(statuses.filter(s=>s===201).length!==1 || statuses.filter(s=>s===400).length!==1) {failures++;log('FAIL',`Concurrent booking accepted twice (${statuses.join(',')})`);}
     else {passes++;log('PASS',`Concurrent booking statuses ${statuses.join(',')}`);}
     const currentUnit=await get(`/units/${unitId}`);
     if(currentUnit.photos?.length) await del(`/units/${unitId}/photos`,{photos:currentUnit.photos},host);

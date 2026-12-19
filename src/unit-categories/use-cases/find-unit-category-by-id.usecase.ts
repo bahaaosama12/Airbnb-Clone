@@ -17,6 +17,6 @@ export class FindUnitCategoryByIdUsecase {
     });
     if (!unitCategory) throw new NotFoundException('No unit category found');
 
-    return plainToInstance(UnitCategoryResponseDto, unitCategory.toObject());
+    return plainToInstance(UnitCategoryResponseDto, unitCategory);
   }
 }

@@ -53,6 +53,9 @@ export class Unit {
   @Prop({ required: true, default: true })
   availability: boolean;
 
+  @Prop({ default: 0, select: false })
+  bookingRevision: number;
+
   @Prop()
   ratingCount?: number;
 

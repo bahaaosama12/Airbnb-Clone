@@ -35,6 +35,7 @@ export class BookingRequestDto {
     description: 'Additional guest notes',
     example: 'Late check-in requested',
   })
+  @IsOptional()
   @IsString()
   notes?: string;
 }

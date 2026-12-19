@@ -22,33 +22,38 @@ export class BookingRequestUseCase {
     body: BookingRequestDto,
     currentUser: CurrentUserData,
   ): Promise<BookingResponseDto> {
-    const unit = await this.unitsService.findById(body.unit);
-    if (unit.user === currentUser._id.toString())
-      throw new BadRequestException('You cannot book your own unit');
+    return this.bookingRepository.withUnitLock(body.unit, async (session) => {
+      const unit = await this.unitsService.findById(body.unit);
+      if (unit.user === currentUser._id.toString())
+        throw new BadRequestException('You cannot book your own unit');
 
-    await this.bookingValidationUseCase.execute(body);
-    const bookingCalculation = await this.bookingCalculationUseCase.execute(
-      body.unit,
-      body.checkIn,
-      body.checkOut,
-    );
+      await this.bookingValidationUseCase.execute(body, session);
+      const bookingCalculation = await this.bookingCalculationUseCase.execute(
+        body.unit,
+        body.checkIn,
+        body.checkOut,
+      );
 
-    body.checkIn = dayjs(body.checkIn).toDate();
-    body.checkOut = dayjs(body.checkOut).toDate();
-    const bookingRequest = await this.bookingRepository.create({
-      ...body,
-      guest: currentUser._id.toString(),
-      host: unit.user,
-      daysCount: bookingCalculation.daysCount,
-      bookingAmount: bookingCalculation.bookingAmount,
-      vat: bookingCalculation.vat,
-      vatAmount: bookingCalculation.vatAmount,
-      totalAmount: bookingCalculation.totalAmount,
-      pricePerDay: bookingCalculation.pricePerDay,
+      body.checkIn = dayjs(body.checkIn).toDate();
+      body.checkOut = dayjs(body.checkOut).toDate();
+      const bookingRequest = await this.bookingRepository.create(
+        {
+          ...body,
+          guest: currentUser._id.toString(),
+          host: unit.user,
+          daysCount: bookingCalculation.daysCount,
+          bookingAmount: bookingCalculation.bookingAmount,
+          vat: bookingCalculation.vat,
+          vatAmount: bookingCalculation.vatAmount,
+          totalAmount: bookingCalculation.totalAmount,
+          pricePerDay: bookingCalculation.pricePerDay,
+        },
+        { session },
+      );
+
+      // TODO: Send email notification to the host (unit.user)
+
+      return plainToInstance(BookingResponseDto, bookingRequest.toObject());
     });
-
-    // TODO: Send email notification to the host (unit.user)
-
-    return plainToInstance(BookingResponseDto, bookingRequest.toObject());
   }
 }

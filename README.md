@@ -10,7 +10,7 @@ TypeScript, NestJS, MongoDB with Mongoose, JWT, Swagger, Docker Compose, S3-comp
 
 1. Install the Node.js version in `.nvmrc` and pnpm.
 2. Run `pnpm install --frozen-lockfile`.
-3. Configure `.env` using the [local setup guide](docs/local-setup.md).
+3. Copy `.env.example` to `.env`, replace the placeholder credentials, and review the [local setup guide](docs/local-setup.md).
 4. Run `pnpm docker:up`, then `pnpm start:dev`.
 5. Open [Swagger](http://localhost:3000/api/docs). Mailpit is available at [localhost:8025](http://localhost:8025).
 
@@ -33,4 +33,8 @@ TypeScript, NestJS, MongoDB with Mongoose, JWT, Swagger, Docker Compose, S3-comp
 With the local services running, run `pnpm build` and `node test/full-flow.mjs`.
 The check creates a uniquely named temporary database and bucket, exercises the API, and removes its test data afterward. It exits nonzero when a check fails.
 
-The current checks identify failures in single-record reference lookups, refresh-token reuse, omitted booking notes, and concurrent booking requests. Review these before deployment.
+Run `pnpm test` for unit tests and `pnpm test:e2e` for the integration flow after building. The integration flow requires the local MongoDB replica set, MinIO, and Mailpit configuration.
+
+Errors and validation messages support Arabic and English. Select a language with `?lang=ar`, the `x-lang` header, or `Accept-Language`, in that order. The configured fallback is `FULLBACK_LANGUAGE`.
+
+Refresh tokens issued before the change to SHA-256 storage require a new login. Booking writes use MongoDB transactions and require a replica set.

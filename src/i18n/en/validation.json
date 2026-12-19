@@ -1,3 +1,15 @@
 {
-  "EMAIL_NOT_FORMATTED": "Email is not formatted correctly"
+  "isNotEmpty": "{property} is required",
+  "isString": "{property} must be a string",
+  "isEmail": "{property} must be a valid email address",
+  "isMongoId": "{property} must be a valid MongoDB ID",
+  "isEnum": "{property} must be a valid enum value",
+  "isArray": "{property} must be an array",
+  "arrayNotEmpty": "{property} must not be empty",
+  "min": "{property} must be at least {value}",
+  "max": "{property} must be at most {value}",
+  "minLength": "{property} must have at least {value} characters",
+  "maxLength": "{property} must have at most {value} characters",
+  "matches": "{property} has an invalid format",
+  "whitelistValidation": "{property} is not allowed"
 }

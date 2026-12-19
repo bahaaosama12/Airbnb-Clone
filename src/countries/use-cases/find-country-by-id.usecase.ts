@@ -15,6 +15,6 @@ export class FindCountryByIdUsecase {
       isDeleted: { $ne: true },
     });
     if (!country) throw new NotFoundException('Country not found');
-    return plainToInstance(CountryResponseDto, country.toObject());
+    return plainToInstance(CountryResponseDto, country);
   }
 }

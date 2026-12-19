@@ -1,7 +1,7 @@
 # Local setup
 
 Install dependencies with `pnpm install --frozen-lockfile` and start MongoDB with `pnpm docker:up`.
-The Compose service initializes a single-node replica set for transactions. Wait for its health check to pass.
+Compose initializes a single-node MongoDB replica set, MinIO bucket, and Mailpit. Wait for MongoDB to become healthy and minio-init to exit with code 0.
 
 Create a `.env` file locally. The values below are examples and must be replaced with your own credentials.
 Keep `.env` out of Git.
@@ -30,7 +30,7 @@ SMTP_AUTH_EMAIL=your-smtp-user
 SMTP_AUTH_PASS=your-smtp-password
 ```
 
-Use a provisioned S3 bucket or configure a local MinIO endpoint and bucket. The SMTP sender must be accepted by your mail provider.
+The Compose override uses the AWS_S3_* values as local MinIO credentials and creates the bucket. Open the MinIO console at http://localhost:9001 and Mailpit at http://localhost:8025. The MinIO image is a pinned community build from coollabsio. For external services, remove the override and configure your own S3 and SMTP credentials.
 For local SMTP without authentication, leave the two `SMTP_AUTH_*` values empty.
 
 Run `pnpm start:dev` and open `http://localhost:3000/api/docs`.

@@ -18,6 +18,8 @@ import { CancelBookingByGuestDto } from './dtos/cancel-booking-by-guest.dto.js';
 import { CancelBookingByGuestUseCase } from './usecases/cancel-booking-by-guest.usecase.js';
 import { ChangeBookingStatusDto } from './dtos/change-booking-status.dto.js';
 import { ChangeBookingStatusByHostUseCase } from './usecases/change-booking-status-by-host.usecase.js';
+import { GuestReviewDto } from './dtos/guest-review.dto.js';
+import { ReviewBookingUseCase } from './usecases/review-booking.usecase.js';
 
 @Injectable()
 export class BookingsService {
@@ -30,6 +32,7 @@ export class BookingsService {
     private readonly updateBookingByGuestUsecase: UpdateBookingByGuestUsecase,
     private readonly cancelBookingByGuestUseCase: CancelBookingByGuestUseCase,
     private readonly changeBookingStatusByHostUseCase: ChangeBookingStatusByHostUseCase,
+    private readonly reviewBookingUseCase: ReviewBookingUseCase,
   ) {}
 
   async checkAvailability(
@@ -87,5 +90,13 @@ export class BookingsService {
     user: CurrentUserData,
   ): Promise<BookingResponseDto> {
     return this.changeBookingStatusByHostUseCase.execute(id, body, user);
+  }
+
+  async reviewBooking(
+    id: string,
+    body: GuestReviewDto,
+    user: CurrentUserData,
+  ): Promise<BookingResponseDto> {
+    return this.reviewBookingUseCase.execute(id, body, user);
   }
 }

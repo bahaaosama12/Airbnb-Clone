@@ -24,6 +24,7 @@ import { PaginatedResult } from '../common/data-access/index.js';
 import { UpdateBookingRequestDto } from './dtos/update-booking-request.dto.js';
 import { CancelBookingByGuestDto } from './dtos/cancel-booking-by-guest.dto.js';
 import { ChangeBookingStatusDto } from './dtos/change-booking-status.dto.js';
+import { GuestReviewDto } from './dtos/guest-review.dto.js';
 
 @Controller('bookings')
 export class BookingsController {
@@ -99,5 +100,15 @@ export class BookingsController {
     @CurrentAccount() principal: Principal,
   ): Promise<BookingResponseDto> {
     return this.bookingsService.changeStatusByHost(id, body, principal.user);
+  }
+
+  @Authorize(Roles.USER)
+  @Patch('/:id/submit-review')
+  async reviewBooking(
+    @Param('id') id: string,
+    @Body() body: GuestReviewDto,
+    @CurrentAccount() principal: Principal,
+  ): Promise<BookingResponseDto> {
+    return this.bookingsService.reviewBooking(id, body, principal.user);
   }
 }

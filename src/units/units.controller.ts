@@ -31,6 +31,8 @@ import { createParseFilePipe } from '../common/files/files-validation-factory.js
 import { FilesUploadService } from '../files-upload/files-upload.service.js';
 import { MulterFile } from '../files-upload/types/multer-file.type.js';
 import { DeleteUnitPhotosDto } from './dtos/delete-unit-photos.dto.js';
+import { UnitReviewsDto } from './dtos/unit-reviews.dto.js';
+import { PaginationDto } from '../common/data-access/dto/pagination.dto.js';
 
 @Controller('units')
 export class UnitsController {
@@ -136,5 +138,14 @@ export class UnitsController {
     // we need check current user auth first before update
     // body.photos = await this.filesUploadService.uploadMultipleFiles(photos);
     return this.unitsService.updateUnitPhotos(id, principal.user, photos);
+  }
+
+  @Public()
+  @Get('/:id/reviews')
+  async findUnitReviews(
+    @Param('id') id: string,
+    @Query() query: PaginationDto,
+  ): Promise<PaginatedResult<UnitReviewsDto>> {
+    return this.unitsService.findUnitReviews(id, query);
   }
 }

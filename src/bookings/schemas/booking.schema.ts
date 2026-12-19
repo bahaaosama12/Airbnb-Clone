@@ -2,6 +2,7 @@ import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { ModelNames } from '../../common/data-access/index.js';
 import { BookingStatus } from '../enums/booking-status.enum.js';
 import { CancelBy } from '../enums/cancel-by.enum.js';
+import { GuestReview } from './subdocument/guest-review.schema.js';
 
 @Schema({ timestamps: true })
 export class Booking {
@@ -58,6 +59,9 @@ export class Booking {
 
   @Prop({ type: String, enum: CancelBy })
   cancelBy?: CancelBy;
+
+  @Prop()
+  guestReview?: GuestReview;
 }
 
 export const BookingSchema = SchemaFactory.createForClass(Booking);

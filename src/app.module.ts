@@ -12,6 +12,7 @@ import { SystemAdminsModule } from './system-admins/system-admins.module.js';
 import { UnitsModule } from './units/units.module.js';
 import { FilesUploadModule } from './files-upload/files-upload.module.js';
 import { BookingsModule } from './bookings/bookings.module.js';
+import { UnitReviewsModule } from './unit-reviews/unit-reviews.module.js';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from './auth/guards/roles.guard.js';
 import { TransformResponseInterceptor } from './common/interceptors/transform-response.interceptor.js';
@@ -30,6 +31,7 @@ import { TransformResponseInterceptor } from './common/interceptors/transform-re
     UnitsModule,
     FilesUploadModule,
     BookingsModule,
+    UnitReviewsModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: JwtAuthGuard },

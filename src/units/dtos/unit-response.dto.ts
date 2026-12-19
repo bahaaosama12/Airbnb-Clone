@@ -14,6 +14,8 @@ export class UnitResponseDto {
   hasInternetService: boolean;
   hasKitchen: boolean;
   hasPrivateGarage: boolean;
+  avgRate: number;
+  rateCount: number;
   isDeleted: boolean;
   isActive: boolean;
 }

@@ -18,6 +18,12 @@ import { DeleteUnitPhotosUseCase } from './usecases/delete-unit-photos.usecase.j
 import { UpdateUnitPhotosDto } from './dtos/update-unit-photos.dto.js';
 import { UpdateUnitPhotosUsecase } from './usecases/update-unit-photos.usecase.js';
 import { MulterFile } from '../files-upload/types/multer-file.type.js';
+import { UpdateUnitAvgRateAndCountUsecase } from './usecases/update-unit-avg-rate-and-count.usecase.js';
+import { UpdateUnitAvgRateAndCountDto } from './dtos/update-unit-avg-rate-and-count.dto.js';
+import { ClientSession } from 'mongoose';
+import { UnitReviewsDto } from './dtos/unit-reviews.dto.js';
+import { FindUnitReviewsUsecase } from './usecases/find-unit-reviews.usecase.js';
+import { PaginationDto } from '../common/data-access/dto/pagination.dto.js';
 
 @Injectable()
 export class UnitsService {
@@ -32,6 +38,8 @@ export class UnitsService {
     private readonly deactivateUnitUsecase: DeactivateUnitUsecase,
     private readonly deleteUnitPhotosUseCase: DeleteUnitPhotosUseCase,
     private readonly updateUnitPhotosUsecase: UpdateUnitPhotosUsecase,
+    private readonly updateUnitAvgRateAndCountUsecase: UpdateUnitAvgRateAndCountUsecase,
+    private readonly findUnitReviewsUsecase: FindUnitReviewsUsecase,
   ) {}
 
   async create(
@@ -101,5 +109,19 @@ export class UnitsService {
     photos: MulterFile[],
   ): Promise<UnitResponseDto> {
     return this.updateUnitPhotosUsecase.execute(id, user, photos);
+  }
+
+  async updateUnitAvgRateAndCount(
+    body: UpdateUnitAvgRateAndCountDto,
+    session?: ClientSession,
+  ): Promise<void> {
+    await this.updateUnitAvgRateAndCountUsecase.execute(body, session);
+  }
+
+  async findUnitReviews(
+    unitId: string,
+    query: PaginationDto,
+  ): Promise<PaginatedResult<UnitReviewsDto>> {
+    return this.findUnitReviewsUsecase.execute(unitId, query);
   }
 }

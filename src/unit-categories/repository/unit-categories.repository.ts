@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { BaseRepository, ModelNames } from '../../common/data-access/index.js';
 import { UnitCategories } from '../schema/unit-categories.schema.js';
 import { InjectModel } from '@nestjs/mongoose';
-import { HydratedDocument, Model } from 'mongoose';
+import { Model } from 'mongoose';
 
 @Injectable()
 export class UnitCategoriesRepository extends BaseRepository<UnitCategories> {

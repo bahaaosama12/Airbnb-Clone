@@ -53,6 +53,12 @@ export class Unit {
   @Prop({ required: true, default: true })
   availability: boolean;
 
+  @Prop()
+  ratingCount?: number;
+
+  @Prop()
+  ratingAvg?: number;
+
   @Prop({ required: true, default: true })
   isActive: boolean;
 

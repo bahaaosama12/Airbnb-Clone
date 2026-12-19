@@ -1,4 +1,5 @@
 import { BookingStatus } from '../enums/booking-status.enum.js';
+import { GuestReview } from '../schemas/subdocument/guest-review.schema.js';
 
 export class BookingResponseDto {
   _id: string;
@@ -18,4 +19,5 @@ export class BookingResponseDto {
   totalAmount: number;
   status: BookingStatus;
   cancellationReason?: string;
+  guestReview?: GuestReview;
 }

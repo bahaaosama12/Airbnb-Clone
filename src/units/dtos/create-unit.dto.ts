@@ -56,6 +56,6 @@ export class CreateUnitDto {
   @IsNotEmpty()
   hasKitchen: boolean;
 
-  @IsNotEmpty()
+  @IsOptional()
   hasPrivateGarage: boolean;
 }

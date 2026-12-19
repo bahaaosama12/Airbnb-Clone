@@ -21,6 +21,8 @@ import { CancelBookingByGuestUseCase } from './usecases/cancel-booking-by-guest.
 import { BookingParticipantAuthUsecase } from './usecases/booking-participant-auth.usecase.js';
 import { FindOneUseCase } from './usecases/find-one.usecase.js';
 import { ChangeBookingStatusByHostUseCase } from './usecases/change-booking-status-by-host.usecase.js';
+import { ReviewBookingUseCase } from './usecases/review-booking.usecase.js';
+import { UnitReviewsModule } from '../unit-reviews/unit-reviews.module.js';
 
 @Module({
   imports: [
@@ -32,6 +34,7 @@ import { ChangeBookingStatusByHostUseCase } from './usecases/change-booking-stat
     ]),
     AppSettingsModule,
     UnitsModule,
+    UnitReviewsModule,
   ],
   providers: [
     BookingsService,
@@ -50,6 +53,7 @@ import { ChangeBookingStatusByHostUseCase } from './usecases/change-booking-stat
     BookingParticipantAuthUsecase,
     FindOneUseCase,
     ChangeBookingStatusByHostUseCase,
+    ReviewBookingUseCase,
   ],
   controllers: [BookingsController],
 })

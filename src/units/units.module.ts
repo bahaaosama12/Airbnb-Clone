@@ -23,6 +23,9 @@ import { DeactivateUnitUsecase } from './usecases/deactivate-unit.usecase.js';
 import { FilesUploadModule } from '../files-upload/files-upload.module.js';
 import { DeleteUnitPhotosUseCase } from './usecases/delete-unit-photos.usecase.js';
 import { UpdateUnitPhotosUsecase } from './usecases/update-unit-photos.usecase.js';
+import { UpdateUnitAvgRateAndCountUsecase } from './usecases/update-unit-avg-rate-and-count.usecase.js';
+import { FindUnitReviewsUsecase } from './usecases/find-unit-reviews.usecase.js';
+import { UnitReviewsModule } from '../unit-reviews/unit-reviews.module.js';
 
 @Module({
   imports: [
@@ -32,6 +35,7 @@ import { UpdateUnitPhotosUsecase } from './usecases/update-unit-photos.usecase.j
     CountriesModule,
     UnitCategoriesModule,
     FilesUploadModule,
+    UnitReviewsModule,
   ],
   providers: [
     UnitRepository,
@@ -50,6 +54,8 @@ import { UpdateUnitPhotosUsecase } from './usecases/update-unit-photos.usecase.j
     DeactivateUnitUsecase,
     DeleteUnitPhotosUseCase,
     UpdateUnitPhotosUsecase,
+    UpdateUnitAvgRateAndCountUsecase,
+    FindUnitReviewsUsecase,
   ],
   controllers: [UnitsController],
   exports: [UnitsService],

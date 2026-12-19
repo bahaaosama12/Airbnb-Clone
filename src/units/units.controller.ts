@@ -72,7 +72,7 @@ export class UnitsController {
   }
 
   @Authorize(Roles.USER)
-  @Get('/my-units')
+  @Get('/me')
   async findAllByUser(
     @Query() query: FindAllUnitsDto,
     @CurrentAccount() principal: Principal,

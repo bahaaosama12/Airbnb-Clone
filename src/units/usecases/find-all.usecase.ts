@@ -27,6 +27,7 @@ export class FindAllUseCase {
       page: query?.page,
       limit: query?.limit,
       ignoreLimit: query?.ignoreLimit,
+      sort: { createdAt: -1 },
       lean: true,
     });
 

@@ -52,5 +52,6 @@ import { UpdateUnitPhotosUsecase } from './usecases/update-unit-photos.usecase.j
     UpdateUnitPhotosUsecase,
   ],
   controllers: [UnitsController],
+  exports: [UnitsService],
 })
 export class UnitsModule {}

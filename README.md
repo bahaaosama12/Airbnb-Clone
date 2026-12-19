@@ -106,6 +106,16 @@ The end-to-end check needs the local services and a completed build. It starts a
 
 For a shorter run after building, use `node test/full-flow.mjs` to see each check in the terminal.
 
+## Request limits and performance checks
+
+Login, registration, refresh and password-recovery endpoints have request limits. OTP and email endpoints also limit requests per normalized email address. Counters are stored in MongoDB and expire after the configured window. A rejected request returns HTTP 429 with a `Retry-After` header.
+
+The policy values are in [rate-limit.policy.ts](src/common/rate-limit/rate-limit.policy.ts). The application uses the request IP reported by Express. Configure trusted proxies explicitly if the API runs behind a reverse proxy.
+
+Run `pnpm audit --audit-level high` to check dependency advisories. The GitHub Actions workflow runs the type check, audit, lint, unit tests, build and integration checks.
+
+For a local read-only load check against a running API, use `node test/load-check.mjs http://localhost:3000/units`. It reports throughput and latency percentiles. Set `LOAD_P95_MS` to enforce a local p95 threshold. The integration workflow also runs a small load check against its isolated test application.
+
 ## Before deploying
 
-Use a managed replica set or an equivalent MongoDB deployment with transactions, private storage credentials, a real SMTP provider and a strong JWT secret. Add rate limiting for public authentication and OTP endpoints, monitoring and a secret-management process before exposing the API to the internet.
+Use a managed replica set or an equivalent MongoDB deployment with transactions, private storage credentials, a real SMTP provider and a strong JWT secret. Configure monitoring, backups and a secret-management process before exposing the API to the internet. Use a strong production JWT secret of at least 32 characters.

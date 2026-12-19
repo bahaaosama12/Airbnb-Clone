@@ -1,3 +1,4 @@
+import { RateLimit } from '../common/rate-limit/rate-limit.decorator.js';
 import { Controller, Post, Body, Get, Logger } from '@nestjs/common';
 import { AuthService} from './auth.service.js';
 import { RegisterDto } from './dtos/register.dto.js';
@@ -23,12 +24,14 @@ export class AuthController {
 
   @Public()
   @SignupSwagger()
+  @RateLimit('register')
   @Post('register')
   register(@Body() body: RegisterDto): Promise<AuthResponseDto> {
     return this.authService.register(body);
   }
   @Public()
   @LoginSwagger()
+  @RateLimit('login')
   @Post('login')
   login(@Body() body: LoginDto): Promise<AuthResponseDto> {
     return this.authService.login(body);
@@ -36,6 +39,7 @@ export class AuthController {
 
   @Public()
   @RefreshTokenSwagger()
+  @RateLimit('refresh')
   @Post('refresh-token')
   refreshToken(@Body() body: RefreshTokenDto): Promise<AuthResponseDto> {
     return this.authService.refreshToken(body);

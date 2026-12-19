@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { EmailAdapterInterface } from '../interfaces/email-adapter.interface.js';
 import { SendEmailDto } from '../dtos/send-email.dto.js';
-import nodemailer from 'nodemailer';
+import nodemailer, { type Transporter } from 'nodemailer';
 import {
   EnvironmentInterface,
   ISmtp,
@@ -10,7 +10,7 @@ import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class NodemailerEmailAdapter implements EmailAdapterInterface {
-  private readonly transporter: nodemailer.Transporter;
+  private readonly transporter: Transporter;
   private readonly from: string;
 
   constructor(

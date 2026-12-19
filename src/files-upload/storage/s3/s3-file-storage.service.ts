@@ -4,6 +4,7 @@ import { ConfigService } from '@nestjs/config';
 import { EnvironmentInterface } from '../../../common/configuration/enviroment.interface.js';
 import { Upload } from '@aws-sdk/lib-storage';
 import { Readable } from 'node:stream';
+import { randomUUID } from 'node:crypto';
 import bytes from 'bytes';
 import { BadRequestException } from '../../../common/errors-handling/custom-exceptions/bad-request.exception.js';
 import { MulterFile } from '../../types/multer-file.type.js';
@@ -116,7 +117,7 @@ export class S3FileStorageService {
   }
 
   private generateUniqueFileName(file: MulterFile): string {
-    const fileName = `${Date.now()}-${file.originalname ?? file.filename}`;
-    return fileName;
+    const extension = file.mimetype === 'image/png' ? 'png' : 'jpg';
+    return randomUUID() + '.' + extension;
   }
 }

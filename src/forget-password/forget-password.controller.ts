@@ -1,3 +1,4 @@
+import { RateLimit } from '../common/rate-limit/rate-limit.decorator.js';
 import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { Public } from '../auth/decorators/public.decorator.js';
@@ -19,6 +20,7 @@ export class ForgetPasswordController {
   constructor(private readonly forgetPasswordService: ForgetPasswordService) {}
 
   @SendForgetPasswordOtpSwagger()
+  @RateLimit('sendReset')
   @Post('/send')
   @HttpCode(HttpStatus.NO_CONTENT)
   async sendForgetPasswordOtp(
@@ -28,6 +30,7 @@ export class ForgetPasswordController {
   }
 
   @VerifyForgetPasswordOtpSwagger()
+  @RateLimit('verifyReset')
   @Post('/verify')
   @HttpCode(HttpStatus.NO_CONTENT)
   async verifyForgetPasswordOtp(
@@ -37,6 +40,7 @@ export class ForgetPasswordController {
   }
 
   @ResetPasswordSwagger()
+  @RateLimit('resetPassword')
   @Post('/reset')
   @HttpCode(HttpStatus.NO_CONTENT)
   async resetPassword(@Body() dto: ResetPasswordDto): Promise<void> {

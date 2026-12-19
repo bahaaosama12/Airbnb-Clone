@@ -57,5 +57,7 @@
   "invalid_token": "رمز الدخول غير صالح",
   "invalid_access_token": "رمز الوصول غير صالح",
   "minimum_unit_price": "يجب ألا يقل سعر الوحدة عن {price}",
-  "unit_id_not_found": "الوحدة بالمعرّف {id} غير موجودة"
+  "unit_id_not_found": "الوحدة بالمعرّف {id} غير موجودة",
+  "too_many_requests": "طلبات كثيرة جدًا، حاول مرة أخرى لاحقًا",
+  "rate_limit_service_unavailable": "خدمة تحديد الطلبات غير متاحة حاليًا"
 }

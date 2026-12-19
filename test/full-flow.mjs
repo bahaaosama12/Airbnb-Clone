@@ -1,5 +1,6 @@
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
+import { checkLoad } from './load-check.mjs';
 import { randomBytes } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
@@ -147,7 +148,9 @@ try {
   }
   if(host && guest) {
     const unit=await post('/units',form(country,city,category),host); const unitId=oid(unit);
-    await get('/units'); await get(`/units/${unitId}`); await get('/units/me',host);
+    await get('/units');
+    if (process.env.RUN_LOAD_CHECK === '1') await checkLoad(base + '/units');
+    await get(`/units/${unitId}`); await get('/units/me',host);
     await call('PATCH',`/units/${unitId}`,{title:'Unauthorized update'},guest,[403]);
     const morePhotos=new FormData();
     morePhotos.append('photos',new Blob([Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/aXcAAAAASUVORK5CYII=','base64')],{type:'image/png'}),'second.png');
@@ -187,6 +190,16 @@ try {
   }
   await post('/mail/send',{to:guestEmail,subject:'Local API smoke test',text:'Test message'},admin);
   for(const [route,key] of [['unit-categories',category],['currencies',currency],['cities',city],['countries',country]]) await probe(() => del(`/${route}/${key}`,undefined,admin));
+  const attempts = await Promise.all(Array.from({ length: 25 }, () => fetch(base + '/auth/login', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'x-lang': 'en' },
+    body: JSON.stringify({ email: 'rate-limit-test@example.com', password: 'incorrect', role: 'admin' }),
+  })));
+  const limited = attempts.filter(response => response.status === 429);
+  assert.ok(limited.length > 0);
+  assert.ok(attempts.every(response => [400, 429].includes(response.status)));
+  assert.ok(limited.every(response => Number(response.headers.get('retry-after')) > 0));
+  await Promise.all(attempts.map(response => response.text()));
+  log('PASS', 'Rate limit rejects concurrent login attempts with Retry-After');
 } catch(e) { log('BLOCKED',e.message); failures++; }
 finally {
   if(child && child.exitCode===null) {child.kill(); await sleep(800);}

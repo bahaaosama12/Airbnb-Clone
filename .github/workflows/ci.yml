@@ -1,0 +1,49 @@
+name: API checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12.16.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec tsc --noEmit --incremental false -p tsconfig.json
+      - run: pnpm audit --audit-level high
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+      - name: Start local services
+        run: |
+          cp .env.example .env
+          docker compose up -d
+          docker compose wait minio-init
+          for i in $(seq 1 40); do
+            if docker compose exec -T mongodb mongosh --quiet --eval 'quit(db.hello().isWritablePrimary ? 0 : 1)'; then
+              exit 0
+            fi
+            sleep 3
+          done
+          exit 1
+      - name: Integration and load checks
+        run: pnpm test:e2e
+        env:
+          RUN_LOAD_CHECK: '1'
+      - name: Stop local services
+        if: always()
+        run: docker compose down -v

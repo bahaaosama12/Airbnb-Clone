@@ -1,4 +1,6 @@
 import { Module } from '@nestjs/common';
+import { RateLimitModule } from './common/rate-limit/rate-limit.module.js';
+import { RateLimitGuard } from './common/rate-limit/rate-limit.guard.js';
 import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { CoreModule } from './core.module.js';
 import { UsersModule } from './users/users.module.js';
@@ -24,6 +26,7 @@ import { TransformResponseInterceptor } from './common/interceptors/transform-re
 @Module({
   imports: [
     CoreModule,
+    RateLimitModule,
     UsersModule,
     AuthModule,
     CountriesModule,
@@ -42,6 +45,7 @@ import { TransformResponseInterceptor } from './common/interceptors/transform-re
     ForgetPasswordModule,
   ],
   providers: [
+    { provide: APP_GUARD, useExisting: RateLimitGuard },
     { provide: APP_GUARD, useClass: JwtAuthGuard },
     { provide: APP_GUARD, useClass: RolesGuard },
     { provide: APP_INTERCEPTOR, useClass: TransformResponseInterceptor },

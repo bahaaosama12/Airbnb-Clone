@@ -1,4 +1,5 @@
 import { NestFactory } from '@nestjs/core';
+import { NextFunction, Request, Response } from 'express';
 import { AppModule } from './app.module.js';
 import { EnvironmentInterface } from './common/configuration/enviroment.interface.js';
 import { ConfigService } from '@nestjs/config';
@@ -10,6 +11,13 @@ async function bootstrap() {
     logger: new ConsoleLogger({
       json: process.env.NODE_ENV === 'production',
     }),
+  });
+
+  app.use((request: Request, response: Response, next: NextFunction) => {
+    response.setHeader('X-Content-Type-Options', 'nosniff');
+    response.setHeader('X-Frame-Options', 'DENY');
+    response.setHeader('Referrer-Policy', 'no-referrer');
+    next();
   });
 
   app.useGlobalPipes(

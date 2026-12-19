@@ -57,5 +57,7 @@
   "invalid_token": "Invalid token",
   "invalid_access_token": "Invalid access token",
   "minimum_unit_price": "Unit price must be at least {price}",
-  "unit_id_not_found": "Unit with id {id} not found"
+  "unit_id_not_found": "Unit with id {id} not found",
+  "too_many_requests": "Too many requests",
+  "rate_limit_service_unavailable": "Rate limit service unavailable"
 }

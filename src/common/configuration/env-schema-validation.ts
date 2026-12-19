@@ -5,7 +5,11 @@ export const envSchema = Joi.object({
   NODE_ENV: Joi.string().required(),
   FULLBACK_LANGUAGE: Joi.string().default('ar'),
   MONGO_URI: Joi.string().required(),
-  JWT_SECRET: Joi.string().required(),
+  JWT_SECRET: Joi.string().when('NODE_ENV', {
+    is: 'production',
+    then: Joi.string().min(32).required(),
+    otherwise: Joi.string().required(),
+  }),
   ACCESS_TOKEN_EXPIRE_IN: Joi.string().default('7d'),
   REFRESH_TOKEN_EXPIRE_IN: Joi.string().default('15d'),
   SYSTEM_ADMIN_NAME: Joi.string().required(),

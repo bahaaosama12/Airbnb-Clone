@@ -1,3 +1,4 @@
+import { RateLimit } from '../common/rate-limit/rate-limit.decorator.js';
 import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { OtpService } from './otp.service.js';
@@ -13,8 +14,8 @@ import { SendOtpSwagger, VerifyOtpSwagger } from './swagger/index.js';
 export class OtpController {
   constructor(private readonly otpService: OtpService) {}
 
-  // TODO: Add rate limiter
   @SendOtpSwagger()
+  @RateLimit('sendOtp')
   @Post('/send')
   @HttpCode(HttpStatus.NO_CONTENT)
   async sendOtp(@Body() body: SendOtpDto): Promise<void> {
@@ -22,6 +23,7 @@ export class OtpController {
   }
 
   @VerifyOtpSwagger()
+  @RateLimit('verifyOtp')
   @Post('/verify')
   @HttpCode(HttpStatus.NO_CONTENT)
   async verifyOtp(@Body() body: VerifyOtpDto): Promise<void> {

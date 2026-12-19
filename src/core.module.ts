@@ -8,8 +8,10 @@ import { EnvironmentInterface } from './common/configuration/enviroment.interfac
 import { ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { CustomExceptionFilter } from './common/errors-handling/filters/custom-exception.filter.js';
-import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
+import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { LoggerInterceptor } from './common/interceptors/index.js';
+import { JwtAuthGuard } from './auth/guards/jwt-auth.guard.js';
+import { JwtModule } from '@nestjs/jwt';
 
 @Module({
   imports: [

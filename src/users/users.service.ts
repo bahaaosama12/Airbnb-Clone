@@ -5,6 +5,7 @@ import { CreateUserDto } from './dto/create-user.dto.js';
 import { CreateUserUseCase } from './use-cases/create-user.usecase.js';
 import { UserResponseDto } from './dto/user-response.dto.js';
 import { UserRepository } from './repository/user.repository.js';
+import { plainToInstance } from 'class-transformer';
 
 @Injectable()
 export class UsersService {
@@ -17,7 +18,8 @@ export class UsersService {
     return await this.createUserUseCase.execute(body);
   }
 
-  async findOne(query: QueryFilter<User>) {
-    return this.userRepository.findOne(query);
+  async findOne(query: QueryFilter<User>): Promise<UserResponseDto> {
+    const user = await this.userRepository.findOne(query);
+    return plainToInstance(UserResponseDto, user);
   }
 }

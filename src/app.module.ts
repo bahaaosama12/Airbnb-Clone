@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
 import { CoreModule } from './core.module.js';
 import { UsersModule } from './users/users.module.js';
 import { AuthModule } from './auth/auth.module.js';
@@ -8,6 +9,8 @@ import { CurrenciesModule } from './currencies/currencies.module.js';
 import { UnitCategoriesModule } from './unit-categories/unit-categories.module.js';
 import { AppSettingsModule } from './app-settings/app-settings.module.js';
 import { SystemAdminsModule } from './system-admins/system-admins.module.js';
+import { JwtAuthGuard } from './auth/guards/jwt-auth.guard.js';
+import { RolesGuard } from './auth/guards/roles.guard.js';
 
 @Module({
   imports: [
@@ -19,6 +22,11 @@ import { SystemAdminsModule } from './system-admins/system-admins.module.js';
     CurrenciesModule,
     UnitCategoriesModule,
     AppSettingsModule,
-    SystemAdminsModule,]
+    SystemAdminsModule,
+  ],
+  providers: [
+    { provide: APP_GUARD, useClass: JwtAuthGuard },
+    { provide: APP_GUARD, useClass: RolesGuard },
+  ],
 })
 export class AppModule {}

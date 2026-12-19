@@ -15,6 +15,7 @@ import { BookingsModule } from './bookings/bookings.module.js';
 import { UnitReviewsModule } from './unit-reviews/unit-reviews.module.js';
 import { UnitFavoritesModule } from './unit-favorites/unit-favorites.module.js';
 import { MailModule } from './mail/mail.module.js';
+import { OtpModule } from './otp/otp.module.js';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard.js';
 import { RolesGuard } from './auth/guards/roles.guard.js';
 import { TransformResponseInterceptor } from './common/interceptors/transform-response.interceptor.js';
@@ -36,6 +37,7 @@ import { TransformResponseInterceptor } from './common/interceptors/transform-re
     UnitReviewsModule,
     UnitFavoritesModule,
     MailModule,
+    OtpModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: JwtAuthGuard },

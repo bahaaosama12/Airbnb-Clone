@@ -16,6 +16,7 @@ import { RefreshTokenRepository } from './repository/refresh-token.repository.js
 import { LoginAsUserUsecase } from './use-cases/login-as-user.usecase.js';
 import { SystemAdminsModule } from '../system-admins/system-admins.module.js';
 import { LoginAsSystemAdminUsecase } from './use-cases/login-as-system-admin.usecase.js';
+import { OtpModule } from '../otp/otp.module.js';
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { LoginAsSystemAdminUsecase } from './use-cases/login-as-system-admin.use
     ]),
     UsersModule,
     SystemAdminsModule,
+    OtpModule,
     JwtModule.registerAsync({
       useFactory: (configService: ConfigService<EnvironmentInterface>) => ({
         secret: configService.getOrThrow('jwtSecret'),

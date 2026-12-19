@@ -11,4 +11,5 @@ export enum ModelNames {
   BOOKINGS = 'bookings',
   UNIT_REVIEWS = 'unit-reviews',
   UNIT_FAVORITES = 'unit-favorites',
+  OTP = 'otp',
 }

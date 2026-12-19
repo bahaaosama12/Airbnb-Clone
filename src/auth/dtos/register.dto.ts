@@ -1,4 +1,4 @@
-import { IsEmail, IsNotEmpty } from 'class-validator';
+import { IsEmail, IsNotEmpty, IsString, Matches } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class RegisterDto {
@@ -30,4 +30,9 @@ export class RegisterDto {
   })
   @IsNotEmpty()
   password: string;
+
+  @ApiProperty({ description: 'Verified email OTP', example: '123456' })
+  @IsString()
+  @Matches(/^\d{6}$/)
+  otpCode: string;
 }
